@@ -183,16 +183,16 @@ nav {
 
 .social-icons {
   display: flex;
-  gap: 12px;
-  margin: 16px 0 32px -4px;
+  align-items: center;
+  gap: 24px;
+  margin: 24px 0 32px;
 }
 
 .social-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
+  display: flex;
+  /* a larger click area that does not change the spacing */
+  padding: 8px;
+  margin: -8px;
   font-size: 18px;
   color: var(--text-secondary);
 }
@@ -534,7 +534,6 @@ footer {
 
   .social-icons {
     justify-content: center;
-    margin: 16px 0 24px;
   }
 
   .interests {
