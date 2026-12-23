@@ -109,7 +109,7 @@
   award: Highlight
   selected: true
   description: "Given a human image and one or more garment images, our method generates virtual try-on with human image animation conditioned on a pose video while preserving identity."
-  project_page: https://hyunsoocha.github.io/vanast
+  project_page: https://hyunsoocha.github.io/vanast/
   github: snuvclab/vanast
   arxiv: 2604.04934
   image_height: 476
@@ -129,7 +129,7 @@
   venue: ICLR 2026
   selected: true
   description: "Given a portrait and one or more reference images specifying target attributes, Durian generates a portrait animation with attribute transfer in a single-stage pipeline."
-  project_page: https://hyunsoocha.github.io/durian
+  project_page: https://hyunsoocha.github.io/durian/
   github: snuvclab/durian
   arxiv: 2509.04434
   image_height: 476
@@ -149,7 +149,7 @@
   venue: CVPR 2025
   selected: true
   description: "A method for building an animatable personalized generative avatar from a reference portrait."
-  project_page: https://hyunsoocha.github.io/perse
+  project_page: https://hyunsoocha.github.io/perse/
   github: snuvclab/perse
   arxiv: 2412.21206
   image_height: 476
@@ -169,7 +169,7 @@
   venue: CVPR 2024
   selected: true
   description: "A method for constructing a personalized generative 3D face avatar from monocular videos."
-  project_page: https://hyunsoocha.github.io/pegasus
+  project_page: https://hyunsoocha.github.io/pegasus/
   github: snuvclab/pegasus
   arxiv: 2402.10636
   image_height: 476

@@ -15,6 +15,14 @@
 - `images/` keeps files that other sites or the project pages load directly:
   `durian.mp4`, `pegasus.mp4`, `pegasus.jpeg`, `perse.mp4`, `vanast.mp4` and `hs_logo.svg`.
   Do not delete or rename them.
+- `durian/`, `vanast/`, `perse/` and `pegasus/` are the project pages. They share `_includes/project/`:
+  `video.html` (first frame as a lazy image, video fetched only on screen), `media.css` and `media.js`
+  (videos and carousels), `copy.html` (BibTeX button), `burger.js`, `classic.css` and `bulma.css`.
+  `bulma.css` holds only the Bulma rules that `perse/` and `pegasus/` use, so a new Bulma class needs its rule there.
+- `scripts/project_video.sh <original> <output without extension>` makes the AV1 file, the H.264
+  fallback and the first-frame image that `video.html` expects.
+- `durian/`, `vanast/` and `perse/` keep the old addresses of their `.mp4` and `.m4v` files. The Vanast
+  repository links to `vanast/static/images/teaser/teaser.m4v`.
 - Icons are inline SVG from [Font Awesome Free 5.15.1](https://fontawesome.com/license/free)
   (CC BY 4.0) and [Academicons](https://jpswalsh.github.io/academicons/) (SIL OFL 1.1).
 

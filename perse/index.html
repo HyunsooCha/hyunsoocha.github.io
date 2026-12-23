@@ -1,9 +1,10 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8" />
-    <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
-    <!-- Replace the content tag with appropriate information -->
     <meta name="description" content="DESCRIPTION META TAG" />
     <meta
       property="og:title"
@@ -14,7 +15,6 @@
       content="We present, PEGASUS, a method for constructing personalized generative 3D face avatars from monocular video sources. "
     />
     <meta property="og:url" content="https://hyunsoocha.github.io/pegasus/" />
-    <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
     <meta property="og:image" content="static/image/banner_image.jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -27,10 +27,8 @@
       name="twitter:description"
       content="We present, PEGASUS, a method for constructing personalized generative 3D face avatars from monocular video sources. "
     />
-    <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
     <meta name="twitter:image" content="static/images/banner_image.jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- Keywords for your paper to be indexed by-->
     <meta name="keywords" content="3D " />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -38,37 +36,19 @@
       PERSE: Personalized 3D Generative Avatars from A Single Portrait
     </title>
     <link rel="icon" type="image/svg+xml" href="/images/hs_logo.svg" />
-    <link
-      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-      rel="stylesheet"
-    />
-
-    <link rel="stylesheet" href="static/css/bulma.min.css" />
-    <link rel="stylesheet" href="static/css/bulma-carousel.min.css" />
-    <link rel="stylesheet" href="static/css/bulma-slider.min.css" />
-    <link rel="stylesheet" href="static/css/fontawesome.all.min.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css"
-    />
-    <link rel="stylesheet" href="static/css/index.css" />
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
-    <script defer src="static/js/fontawesome.all.min.js"></script>
-    <script src="static/js/bulma-carousel.min.js"></script>
-    <script src="static/js/bulma-slider.min.js"></script>
-    <script src="static/js/index.js"></script>
+    <link rel="preload" href="/fonts/google-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin>
+    {% include prerender.html %}
+    <style>
+{% include project/bulma.css %}
+{% include project/classic.css %}
+{% include project/media.css %}
+    </style>
   </head>
   <body>
     <nav class="navbar" role="navigation" aria-label="main navigation">
       <div class="navbar-brand">
-        <a
-          role="button"
-          class="navbar-burger"
-          aria-label="menu"
-          aria-expanded="false"
-        >
+        <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
           <span aria-hidden="true"></span>
@@ -76,27 +56,27 @@
       </div>
       <div class="navbar-menu">
         <div class="navbar-start" style="flex-grow: 1; justify-content: center">
-          <a class="navbar-item" href="https://hyunsoocha.github.io/">
+          <a class="navbar-item" href="/">
             <span class="icon">
-              <i class="fas fa-home"></i>
+              <svg class="fa" viewBox="0 0 576 512" aria-hidden="true"><path d="M280.37 148.26L96 300.11V464a16 16 0 0 0 16 16l112.06-.29a16 16 0 0 0 15.92-16V368a16 16 0 0 1 16-16h64a16 16 0 0 1 16 16v95.64a16 16 0 0 0 16 16.05L464 480a16 16 0 0 0 16-16V300L295.67 148.26a12.19 12.19 0 0 0-15.3 0zM571.6 251.47L488 182.56V44.05a12 12 0 0 0-12-12h-56a12 12 0 0 0-12 12v72.61L318.47 43a48 48 0 0 0-61 0L4.34 251.47a12 12 0 0 0-1.6 16.9l25.5 31A12 12 0 0 0 45.15 301l235.22-193.74a12.19 12.19 0 0 1 15.3 0L530.9 301a12 12 0 0 0 16.9-1.6l25.5-31a12 12 0 0 0-1.7-16.93z"/></svg>
             </span>
           </a>
 
           <div class="navbar-item has-dropdown is-hoverable">
             <a class="navbar-link"> More Research </a>
             <div class="navbar-dropdown">
-              <a class="navbar-item" href="https://hyunsoocha.github.io/vanast">
+              <a class="navbar-item" href="/vanast/">
                 Vanast
               </a>
-              <a class="navbar-item" href="https://hyunsoocha.github.io/durian">
+              <a class="navbar-item" href="/durian/">
                 Durian
               </a>
-              <a class="navbar-item" href="https://hyunsoocha.github.io/perse">
+              <a class="navbar-item" href="/perse/">
                 PERSE
               </a>
               <a
                 class="navbar-item"
-                href="https://hyunsoocha.github.io/pegasus/"
+                href="/pegasus/"
               >
                 PEGASUS
               </a>
@@ -105,7 +85,6 @@
         </div>
       </div>
 
-      <!-- </div> -->
     </nav>
 
     <section class="hero">
@@ -117,7 +96,6 @@
                 PERSE: Personalized 3D Generative Avatars from A Single Portrait
               </h1>
               <div class="is-size-5 publication-authors">
-                <!-- Paper authors -->
                 <span class="author-block">
                   <a href="https://hyunsoocha.github.io/" target="_blank"
                     >Hyunsoo Cha</a
@@ -143,7 +121,6 @@
 
               <div class="column has-text-centered">
                 <div class="publication-links">
-                  <!-- Arxiv PDF link -->
                   <span class="link-block">
                     <a
                       href="https://openaccess.thecvf.com/content/CVPR2025/papers/Cha_PERSE_Personalized_3D_Generative_Avatars_from_A_Single_Portrait_CVPR_2025_paper.pdf"
@@ -151,13 +128,12 @@
                       class="external-link button is-normal is-rounded is-dark"
                     >
                       <span class="icon">
-                        <i class="fas fa-file-pdf"></i>
+                        <svg class="fa" viewBox="0 0 384 512" aria-hidden="true"><path d="M181.9 256.1c-5-16-4.9-46.9-2-46.9 8.4 0 7.6 36.9 2 46.9zm-1.7 47.2c-7.7 20.2-17.3 43.3-28.4 62.7 18.3-7 39-17.2 62.9-21.9-12.7-9.6-24.9-23.4-34.5-40.8zM86.1 428.1c0 .8 13.2-5.4 34.9-40.2-6.7 6.3-29.1 24.5-34.9 40.2zM248 160h136v328c0 13.3-10.7 24-24 24H24c-13.3 0-24-10.7-24-24V24C0 10.7 10.7 0 24 0h200v136c0 13.2 10.8 24 24 24zm-8 171.8c-20-12.2-33.3-29-42.7-53.8 4.5-18.5 11.6-46.6 6.2-64.2-4.7-29.4-42.4-26.5-47.8-6.8-5 18.3-.4 44.1 8.1 77-11.6 27.6-28.7 64.6-40.8 85.8-.1 0-.1.1-.2.1-27.1 13.9-73.6 44.5-54.5 68 5.6 6.9 16 10 21.5 10 17.9 0 35.7-18 61.1-61.8 25.8-8.5 54.1-19.1 79-23.2 21.7 11.8 47.1 19.5 64 19.5 29.2 0 31.2-32 19.7-43.4-13.9-13.6-54.3-9.7-73.6-7.2zM377 105L279 7c-4.5-4.5-10.6-7-17-7h-6v128h128v-6.1c0-6.3-2.5-12.4-7-16.9zm-74.1 255.3c4.1-2.7-2.5-11.9-42.8-9 37.1 15.8 42.8 9 42.8 9z"/></svg>
                       </span>
                       <span>Paper</span>
                     </a>
                   </span>
 
-                  <!-- ArXiv abstract Link -->
                   <span class="link-block">
                     <a
                       href="https://arxiv.org/abs/2412.21206"
@@ -165,13 +141,12 @@
                       class="external-link button is-normal is-rounded is-dark"
                     >
                       <span class="icon">
-                        <i class="ai ai-arxiv"></i>
+                        <svg class="fa" viewBox="0 0 448 512" aria-hidden="true"><path transform="matrix(1.55 0 0 -1.55 -123.2 553.6)" d="m 119.65,351.996 c -5.84961,0.13477 -11.1943,-3.29883 -13.502,-8.67578 -2.19629,-5.27051 -0.61914,-8.9668 4.19727,-15.8652 7.05469,-10.3799 78.8242,-96.5625 78.8242,-96.5625 l -15.8828,-14.8633 c -13.3809,-13.3779 -13.9561,-31.333 -1.50977,-43.7754 l 18.4922,-17.6133 -51.5977,-63.377 c -4.00586,-4.26758 -6.48535,-11.7559 -4.24805,-17.1309 2.27832,-5.53613 7.69727,-9.12891 13.6836,-9.07031 3.83398,0.0957 7.43262,1.87402 9.83789,4.86133 l 61.3691,57.0566 94.5762,-90.0703 c 3.19434,-3.08398 7.44336,-4.83984 11.8828,-4.91016 1.60449,0.0039 3.19824,0.245117 4.73242,0.714844 5.7793,1.80566 10.249,6.41797 11.8711,12.252 1.2998,5.47363 -0.27637,11.2334 -4.18164,15.2832 l -83.0859,100.011996 14.8789,13.834 c 11.0957,10.0029 11.1543,27.3906 0.12695,37.4688 l -16.2949,15.6309 56.2559,66.4434 0.0742,0.0859 0.0664,0.0899 c 5.02734,6.53125 7.43164,11.5615 4.83984,17.9395 -3.13379,5.96875 -8.69727,10.29 -15.2559,11.8516 -0.67676,0.0908 -1.35938,0.13574 -2.04297,0.13671 l -0.004,-0.0117 c -4.42871,-0.27051 -8.61035,-2.13086 -11.7754,-5.24023 l -0.13086,-0.10743 -0.12304,-0.11132 -65.207,-59.127 -89.8965,86.2402 c 0,0 -5.33398,6.47754 -10.9707,6.61133 z m 178.104,-33.041 c 0.47852,-0.002 0.95703,-0.0332 1.43164,-0.0957 4.84277,-1.33301 8.95605,-4.54004 11.4316,-8.91016 1.44922,-3.5625 1.00293,-6.45703 -4.19727,-13.2148 l -56.0586,-66.2188 -26.375,25.3027 64.9551,58.9062 c 2.33887,2.41504 5.46484,3.91113 8.8125,4.2168 v 0.0137 z M 192.436,227.402 334.446,57.244 c 2.78711,-3.48926 4.5293,-6.97949 3.3418,-10.9121 -1.16113,-4.30273 -4.43457,-7.71777 -8.68555,-9.05664 -1.08105,-0.333984 -2.20508,-0.503906 -3.33594,-0.505859 -3.20801,0.07617 -6.26953,1.35645 -8.57617,3.58789 l -142.033,135.284999 c -11.1719,11.1719 -9.48242,26.0195 1.39258,36.8945 z"/></svg>
                       </span>
                       <span>arXiv</span>
                     </a>
                   </span>
 
-                  <!-- YouTube link -->
                   <span class="link-block">
                     <a
                       href="https://youtu.be/zX881Zx03o4"
@@ -179,13 +154,12 @@
                       class="external-link button is-normal is-rounded is-dark"
                     >
                       <span class="icon">
-                        <i class="fab fa-youtube"></i>
+                        <svg class="fa" viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
                       </span>
                       <span>Video</span>
                     </a>
                   </span>
 
-                  <!-- Github link -->
                   <span class="link-block">
                     <a
                       href="https://github.com/snuvclab/perse"
@@ -193,7 +167,7 @@
                       class="external-link button is-normal is-rounded is-dark"
                     >
                       <span class="icon">
-                        <i class="fab fa-github"></i>
+                        <svg class="fa" viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
                       </span>
                       <span>Code</span>
                     </a>
@@ -206,56 +180,23 @@
       </div>
     </section>
 
-    <!-- source code borrows from CAP4D -->
-    <!-- Teaser video-->
     <section class="hero is-small">
       <div class="hero-body">
         <div class="container is-max-desktop">
-          <video
-            poster="static/images/teaser.webp"
-            id="video_teaser"
-            autoplay
-            muted
-            playsinline
-            loop
-            style="width: 100%; object-fit: cover"
-          >
-            <source src="static/images/teaser_pp.mp4" type="video/mp4" />
-          </video>
+          {% include project/video.html src="static/images/teaser_pp" width=1280 height=598 alt="A portrait image becomes a 3D avatar whose head pose, expression and beard are edited" eager=true %}
           <h2 class="subtitle has-text-centered" style="margin-top: 5px">
             TL;DR: Given a reference portrait image input, PERSE generates an
             animatable 3D personalized avatar with disentangled and editable
             control over various facial attributes.
           </h2>
-          <!-- <div class="hero-body"> -->
         </div>
       </div>
-      <!-- </div> -->
-      <!-- </div> -->
-      <!-- </section> -->
-      <!-- End teaser video -->
 
-      <!-- Image carousel -->
-      <!-- <section class="hero is-small"> -->
       <div class="hero-body">
-        <!-- <div class="container is-max-desktop"> </div> style="text-align: center;"> -->
         <div class="container is-max-desktop">
-          <!-- Your image here -->
-          <!-- <h2 class="title is-3">Method Overview</h2> -->
           <h2 class="title is-3" style="margin-bottom: -10px">Overview</h2>
           <br />
-          <video
-            poster="static/images/overview.webp"
-            id="video_overview"
-            autoplay
-            muted
-            playsinline
-            loop
-            style="width: 100%; object-fit: cover"
-          >
-            <!-- Your video here -->
-            <source src="static/images/overview.mp4" type="video/mp4" />
-          </video>
+          {% include project/video.html src="static/images/overview" width=1280 height=454 alt="PERSE overview: synthetic dataset generation, avatar training and attribute transfer" %}
           <h2 class="subtitle is-max-desktop" style="margin-top: 10px">
             <b>PERSE</b> consists of two main components and an application.<br />
             First, we generate a 2D monocular synthetic dataset from a single
@@ -273,33 +214,16 @@
           </h2>
         </div>
       </div>
-      <!-- </div> -->
     </section>
 
-    <!-- Video carousel -->
     <section class="hero is-small">
-      <!-- <section class="hero is-small is-light"> -->
       <div class="hero-body">
         <div class="container is-max-desktop">
           <h2 class="title is-3">Results</h2>
 
           <h2 class="title is-4" style="margin-top: 20px">Synthetic Dataset</h2>
 
-          <video
-            poster="static/images/synthetic_dataset.webp"
-            id="video_synthetic_dataset"
-            autoplay
-            muted
-            playsinline
-            loop
-            style="width: 100%; object-fit: cover"
-          >
-            <!-- Your video here -->
-            <source
-              src="static/images/synthetic_dataset.mp4"
-              type="video/mp4"
-            />
-          </video>
+          {% include project/video.html src="static/images/synthetic_dataset" width=1280 height=720 alt="Animated portrait videos with edited attributes" %}
 
           <h2 class="subtitle is-max-desktop" style="margin-top: 20px">
             We generate synthetic dataset consisting of almost a thousand
@@ -312,60 +236,17 @@
             Unseen Pose Rendering
           </h2>
 
-          <div id="results-carousel" class="carousel results-carousel">
-            <div class="item item-video3">
-              <video
-                poster="static/images/result_unseen1.webp"
-                id="video_unseen1"
-                autoplay
-                muted
-                playsinline
-                loop
-                width="100%"
-                data-disable-autoplay="true"
-              >
-                <!-- Your video file here -->
-                <source
-                  src="static/images/result_unseen1.mp4"
-                  type="video/mp4"
-                />
-              </video>
+          <div class="carousel results-carousel">
+            <div class="track">
+            <div class="item">
+              {% include project/video.html src="static/images/result_unseen1" width=1280 height=674 alt="Unseen pose rendering, result 1" %}
             </div>
-            <div class="item item-video3">
-              <video
-                poster="static/images/result_unseen2.webp"
-                id="video_unseen2"
-                autoplay
-                muted
-                playsinline
-                loop
-                width="100%"
-                data-disable-autoplay="true"
-              >
-                <!-- Your video file here -->
-                <source
-                  src="static/images/result_unseen2.mp4"
-                  type="video/mp4"
-                />
-              </video>
+            <div class="item">
+              {% include project/video.html src="static/images/result_unseen2" width=1280 height=674 alt="Unseen pose rendering, result 2" %}
             </div>
-            <div class="item item-video3">
-              <video
-                poster="static/images/result_unseen3.webp"
-                id="video_unseen3"
-                autoplay
-                muted
-                playsinline
-                loop
-                width="100%"
-                data-disable-autoplay="true"
-              >
-                <!-- Your video file here -->
-                <source
-                  src="static/images/result_unseen3.mp4"
-                  type="video/mp4"
-                />
-              </video>
+            <div class="item">
+              {% include project/video.html src="static/images/result_unseen3" width=1280 height=674 alt="Unseen pose rendering, result 3" %}
+            </div>
             </div>
           </div>
 
@@ -378,18 +259,15 @@
             Interpolation Between Two Latent Codes
           </h2>
 
-          <!-- <div class="carousel-container" style="width: 120%; margin: 0 auto; text-align: center;"> -->
           <div class="container">
-            <div id="results-carousel" class="carousel results-carousel">
-              <!-- Interpolating. -->
-              <!-- beard -->
+            <div class="carousel results-carousel">
+              <div class="track">
               <div class="item">
                 <h3 class="title is-5" style="text-align: center">Beard</h3>
                 <div class="container" style="text-align: center">
                   <div class="columns is-vcentered interpolation-panel">
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/beard/0043-51186.jpg"
+                      <img src="static/images/interpolation/beard-a.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolate start reference image."
                       />
@@ -401,20 +279,11 @@
                       </h2>
                     </div>
                     <div class="column interpolation-video-column">
-                      <div id="beard-image-wrapper">Loading...</div>
-                      <input
-                        class="slider is-fullwidth is-large is-info"
-                        id="beard-slider"
-                        step="1"
-                        min="0"
-                        max="100"
-                        value="0"
-                        type="range"
-                      />
+                      <div class="frames" style="--cols: 5; --rows: 4"><img src="static/images/interpolation/beard.webp" width="2560" height="2048" alt="Avatar with the interpolated beard" loading="lazy"></div>
+                      <input class="slider is-fullwidth is-large is-info" type="range" min="0" max="19" value="0" aria-label="Interpolate the beard">
                     </div>
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/beard/0052-51189.jpg"
+                      <img src="static/images/interpolation/beard-b.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolation end reference image."
                       />
@@ -429,14 +298,12 @@
                 </div>
               </div>
 
-              <!-- hair -->
               <div class="item">
                 <h3 class="title is-5" style="text-align: center">Hair</h3>
                 <div class="container" style="text-align: center">
                   <div class="columns is-vcentered interpolation-panel">
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/hair/0491-51342.jpg"
+                      <img src="static/images/interpolation/hair-a.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolate start reference image."
                       />
@@ -448,20 +315,11 @@
                       </h2>
                     </div>
                     <div class="column interpolation-video-column">
-                      <div id="hair-image-wrapper">Loading...</div>
-                      <input
-                        class="slider is-fullwidth is-large is-info"
-                        id="hair-slider"
-                        step="1"
-                        min="0"
-                        max="100"
-                        value="0"
-                        type="range"
-                      />
+                      <div class="frames" style="--cols: 5; --rows: 4"><img src="static/images/interpolation/hair.webp" width="2560" height="2048" alt="Avatar with the interpolated hair" loading="lazy"></div>
+                      <input class="slider is-fullwidth is-large is-info" type="range" min="0" max="19" value="0" aria-label="Interpolate the hair">
                     </div>
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/hair/0551-51345.jpg"
+                      <img src="static/images/interpolation/hair-b.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolation end reference image."
                       />
@@ -476,14 +334,12 @@
                 </div>
               </div>
 
-              <!-- hat -->
               <div class="item">
                 <h3 class="title is-5" style="text-align: center">Hat</h3>
                 <div class="container" style="text-align: center">
                   <div class="columns is-vcentered interpolation-panel">
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/hat/2733-51203.jpg"
+                      <img src="static/images/interpolation/hat-a.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolate start reference image."
                       />
@@ -495,20 +351,11 @@
                       </h2>
                     </div>
                     <div class="column interpolation-video-column">
-                      <div id="hat-image-wrapper">Loading...</div>
-                      <input
-                        class="slider is-fullwidth is-large is-info"
-                        id="hat-slider"
-                        step="1"
-                        min="0"
-                        max="100"
-                        value="0"
-                        type="range"
-                      />
+                      <div class="frames" style="--cols: 5; --rows: 4"><img src="static/images/interpolation/hat.webp" width="2560" height="2048" alt="Avatar with the interpolated hat" loading="lazy"></div>
+                      <input class="slider is-fullwidth is-large is-info" type="range" min="0" max="19" value="0" aria-label="Interpolate the hat">
                     </div>
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/hat/2696-51206.jpg"
+                      <img src="static/images/interpolation/hat-b.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolation end reference image."
                       />
@@ -523,14 +370,12 @@
                 </div>
               </div>
 
-              <!-- eyebrows -->
               <div class="item">
                 <h3 class="title is-5" style="text-align: center">Eyebrows</h3>
                 <div class="container" style="text-align: center">
                   <div class="columns is-vcentered interpolation-panel">
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/eyebrows/0271_eyebrows_medium-thick_flat_dark_brown_tapered_girl-56481.jpg"
+                      <img src="static/images/interpolation/eyebrows-a.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolate start reference image."
                       />
@@ -542,20 +387,11 @@
                       </h2>
                     </div>
                     <div class="column interpolation-video-column">
-                      <div id="eyebrows-image-wrapper">Loading...</div>
-                      <input
-                        class="slider is-fullwidth is-large is-info"
-                        id="eyebrows-slider"
-                        step="1"
-                        min="0"
-                        max="100"
-                        value="0"
-                        type="range"
-                      />
+                      <div class="frames" style="--cols: 8; --rows: 5"><img src="static/images/interpolation/eyebrows.webp" width="4096" height="2560" alt="Avatar with the interpolated eyebrows" loading="lazy"></div>
+                      <input class="slider is-fullwidth is-large is-info" type="range" min="0" max="39" value="0" aria-label="Interpolate the eyebrows">
                     </div>
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/eyebrows/0274_eyebrows_thick_angled_brown_average_length_girl-56484.jpg"
+                      <img src="static/images/interpolation/eyebrows-b.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolation end reference image."
                       />
@@ -570,14 +406,12 @@
                 </div>
               </div>
 
-              <!-- mouth -->
               <div class="item">
                 <h3 class="title is-5" style="text-align: center">Mouth</h3>
                 <div class="container" style="text-align: center">
                   <div class="columns is-vcentered interpolation-panel">
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/mouth/2902_mouth_large_thin_lips_red_lips_a_crooked_smile_girl-56491.jpg"
+                      <img src="static/images/interpolation/mouth-a.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolate start reference image."
                       />
@@ -589,20 +423,11 @@
                       </h2>
                     </div>
                     <div class="column interpolation-video-column">
-                      <div id="mouth-image-wrapper">Loading...</div>
-                      <input
-                        class="slider is-fullwidth is-large is-info"
-                        id="mouth-slider"
-                        step="1"
-                        min="0"
-                        max="100"
-                        value="0"
-                        type="range"
-                      />
+                      <div class="frames" style="--cols: 8; --rows: 5"><img src="static/images/interpolation/mouth.webp" width="4096" height="2560" alt="Avatar with the interpolated mouth" loading="lazy"></div>
+                      <input class="slider is-fullwidth is-large is-info" type="range" min="0" max="39" value="0" aria-label="Interpolate the mouth">
                     </div>
                     <div class="column is-3 has-text-centered">
-                      <img
-                        src="./static/images/interpolation/mouth/2904_mouth_wide_full_lips_dark_lips_a_closed_smile_girl-56494.jpg"
+                      <img src="static/images/interpolation/mouth-b.webp" width="560" height="560" loading="lazy"
                         class="interpolation-image"
                         alt="Interpolation end reference image."
                       />
@@ -616,24 +441,11 @@
                   </div>
                 </div>
               </div>
+              </div>
             </div>
           </div>
 
-          <video
-            poster="static/images/interpolation_rendering.webp"
-            id="video_interpolation_rendering"
-            autoplay
-            muted
-            playsinline
-            loop
-            style="width: 100%; object-fit: cover"
-          >
-            <!-- Your video here -->
-            <source
-              src="static/images/interpolation_rendering.mp4"
-              type="video/mp4"
-            />
-          </video>
+          {% include project/video.html src="static/images/interpolation_rendering" width=1280 height=667 alt="Avatars with interpolated beards, hats and hair" %}
 
           <h2 class="subtitle is-max-desktop" style="margin-top: 20px">
             We show that PERSE avatar model's interpolated latent codes generate
@@ -655,18 +467,7 @@
             Transferred Rendering in Unseen Pose
           </h3>
 
-          <video
-            poster="static/images/transfer_unseen.webp"
-            id="video_transfer_unseeen"
-            autoplay
-            muted
-            playsinline
-            loop
-            style="width: 100%; object-fit: cover"
-          >
-            <!-- Your video here -->
-            <source src="static/images/transfer_unseen.mp4" type="video/mp4" />
-          </video>
+          {% include project/video.html src="static/images/transfer_unseen" width=1280 height=344 alt="Attributes from in-the-wild images transferred to the avatar in unseen poses" %}
 
           <h2 class="subtitle is-max-desktop" style="margin-top: 20px">
             We present the results of transferring facial attributes from
@@ -679,8 +480,7 @@
 
           <div class="columns is-vcentered interpolation-panel">
             <div class="column is-3 has-text-centered">
-              <img
-                src="./static/images/interpolation/transfer1/0004_hair_bangs_black_youngman_hyunsoo_img_6948-51686.jpg"
+              <img src="static/images/interpolation/transfer1-a.webp" width="560" height="560" loading="lazy"
                 class="interpolation-image"
                 alt="Interpolate start reference image."
               />
@@ -692,20 +492,11 @@
               </h2>
             </div>
             <div class="column interpolation-video-column">
-              <div id="transfer-image-wrapper">Loading...</div>
-              <input
-                class="slider is-fullwidth is-large is-info"
-                id="transfer-slider"
-                step="1"
-                min="0"
-                max="100"
-                value="0"
-                type="range"
-              />
+              <div class="frames" style="--cols: 6; --rows: 5"><img src="static/images/interpolation/transfer1.webp" width="3072" height="2560" alt="Avatar with the interpolated in-the-wild attribute" loading="lazy"></div>
+              <input class="slider is-fullwidth is-large is-info" type="range" min="0" max="29" value="0" aria-label="Interpolate the in-the-wild attribute">
             </div>
             <div class="column is-3 has-text-centered">
-              <img
-                src="./static/images/interpolation/transfer1/0897_0001-56188.jpg"
+              <img src="static/images/interpolation/transfer1-b.webp" width="560" height="560" loading="lazy"
                 class="interpolation-image"
                 alt="Interpolation end reference image."
               />
@@ -725,11 +516,8 @@
         </div>
       </div>
 
-      <!-- </div> -->
-      <!-- </div> -->
     </section>
 
-    <!--BibTex citation -->
     <section class="section" id="BibTeX">
       <div class="container is-max-desktop content">
         <h2 class="title">BibTeX</h2>
@@ -744,7 +532,6 @@
         </code></pre>
       </div>
     </section>
-    <!--End BibTex citation -->
 
     <footer class="footer">
       <div class="container">
@@ -792,12 +579,23 @@
           </div>
         </div>
       </div>
-      <!-- </div> -->
     </footer>
-    <!-- Statcounter tracking code -->
 
-    <!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+    <script>
+{% include project/media.js %}
+{% include project/burger.js %}
 
-    <!-- End of Statcounter Code -->
+// Interpolation sliders: each image holds all frames in a grid
+document.querySelectorAll('.frames').forEach(frames => {
+  const slider = frames.nextElementSibling;
+  const columns = Number(frames.style.getPropertyValue('--cols'));
+  const show = () => {
+    frames.style.setProperty('--col', slider.value % columns);
+    frames.style.setProperty('--row', Math.floor(slider.value / columns));
+  };
+  slider.addEventListener('input', show);
+  show();
+});
+    </script>
   </body>
 </html>
