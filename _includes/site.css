@@ -119,15 +119,44 @@ nav {
   font-size: 14px;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-menu {
   color: var(--text-secondary);
 }
 
 .nav-name:hover,
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links button:hover,
+.nav-links .active {
   color: var(--accent);
   text-decoration: none;
+}
+
+/* opens under the navigation, on the right edge of the content */
+.nav-menu {
+  inset: 60px max(32px, 50% - 528px) auto auto;
+  width: 256px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.nav-menu a {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+.nav-menu a:hover {
+  background: var(--bg-tint);
+}
+
+.nav-menu span {
+  font-size: 13px;
+  color: var(--text-muted);
 }
 
 .theme-toggle {
@@ -548,6 +577,15 @@ footer {
   .page-container {
     padding-left: 20px;
     padding-right: 20px;
+  }
+
+  .nav-inner,
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-menu {
+    right: 20px;
   }
 
   .pub {

@@ -22,6 +22,7 @@
 - `_includes/project/` holds the parts of those pages: `video.html` (first frame as a lazy image, video fetched
   only on screen), `results.html` (a heading with numbered steps above a row of videos), `slider.html`
   (interpolation slider), `meta.html` (link preview), `project.css` and `project.js`.
+- The `Projects` menu and `More projects` list every publication whose `project_page` is on this site.
 - A new project page needs its entry in `_data/publications.yml`, a folder with `index.html`, and
   `static/images/preview.jpg` (1200 x 630) for link previews.
 - `scripts/project_video.sh <original> <output without extension>` makes the AV1 file, the H.264

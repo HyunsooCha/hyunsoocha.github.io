@@ -3,6 +3,19 @@
     <a href="/" class="nav-name">{{ site.name }}</a>
     <ul class="nav-links">
       <li><a href="/"{% if page.url == "/" or page.url == "/index.html" %} class="active"{% endif %}>Home</a></li>
+      <li>
+        <button type="button"{% if page.project %} class="active"{% endif %} popovertarget="projects-menu">Projects</button>
+        <div class="nav-menu" id="projects-menu" popover>
+          {% for item in site.data.publications %}
+          {% if item.project_page contains "//hyunsoocha.github.io/" %}
+          <a href="/{{ item.id }}/"{% if item.id == page.project %} class="active" aria-current="page"{% endif %}>
+            {{ item.title | split: ": " | first }}
+            <span>{{ item.venue }}{% if item.award %} &middot; {{ item.award }}{% endif %}</span>
+          </a>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </li>
       <li><a href="/cv/"{% if page.title == "CV" %} class="active"{% endif %}>CV</a></li>
     </ul>
     <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
