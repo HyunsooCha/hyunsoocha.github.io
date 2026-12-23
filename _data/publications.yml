@@ -1,6 +1,51 @@
+- id: egouniverse
+  title: "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations"
+  venue: arXiv preprint 2026
+  featured: false
+  selected: false
+  description: "A unified egocentric world model that generates video, a 3D head-camera trajectory, and full-body motion from a first frame and a text prompt. The same model recovers motion from video and generates video from a motion sequence."
+  project_page: https://kyungwoncho.github.io/EgoUniVerse/
+  arxiv: 2612.37754
+  image: egouniverse.jpeg
+  image_mouseover: egouniverse.mp4
+  authors:
+    - kyungwon
+    - byungjun
+    - shengze
+    - taeksoo
+    - hyunsoo
+    - alex
+    - shalini
+    - hanbyul
+  tags:
+    - World Models
+    - Generative Models
+
+- id: twin_in_the_loop
+  title: "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models"
+  venue: arXiv preprint 2026
+  featured: false
+  selected: false
+  description: "Pairs a two-view video generator with a shared digital twin that stores the object states it generates, so a change one person makes persists and appears to everyone who looks later."
+  project_page: https://twin-in-the-loop.github.io/
+  github: twin-in-the-loop/twin-in-the-loop
+  arxiv: 2612.13701
+  image: twin_in_the_loop.jpeg
+  image_mouseover: twin_in_the_loop.mp4
+  authors:
+    - byungjun
+    - hyunsoo
+    - shengze
+    - alex
+    - shalini
+    - hanbyul
+  tags:
+    - World Models
+    - Generative Models
+
 - id: fuha
   title: "Compact Motion Embeddings for Feed-forward Unified Human Animation"
-  venue: arXiv preprint, 2026
+  venue: ICLR 2027
   featured: false
   selected: false
   description: "A real-time-capable feed-forward transformer that learns a compact whole-body motion embedding from the driver and uses it to animate a reference image in face, upper-body, and full-body settings, with no external pose estimator at inference."
@@ -24,7 +69,7 @@
 
 - id: rofacto
   title: "Robot-Factored World Models via Robot Rendering"
-  venue: CoRL, 2026
+  venue: CoRL 2026
   featured: false
   selected: false
   description: "Factors action realization and robot appearance out of the world model by rendering actions as visible robot geometry, yielding a shared visual interface that transfers across viewpoints and unseen robot embodiments."
@@ -44,7 +89,7 @@
 
 - id: simuscene
   title: "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image"
-  venue: NeurIPS, 2026
+  venue: NeurIPS 2026
   featured: false
   selected: false
   description: "A compositional 3D reconstruction pipeline that puts physics in the loop of shape and layout estimation, producing a stable, simulation-ready scene from a single image."
@@ -70,7 +115,7 @@
 
 - id: vanast
   title: "Vanast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision"
-  venue: CVPR, 2026
+  venue: CVPR 2026
   highlight: true
   featured: true
   selected: true
@@ -92,7 +137,7 @@
 
 - id: durian
   title: "Durian: Dual Reference Image-Guided Portrait Animation with Attribute Transfer"
-  venue: ICLR, 2026
+  venue: ICLR 2026
   featured: true
   selected: true
   description: "Given a portrait and one or more reference images specifying target attributes, Durian generates a portrait animation with attribute transfer in a single-stage pipeline."
@@ -113,7 +158,7 @@
 
 - id: perse
   title: "PERSE: Personalized 3D Generative Avatars from A Single Portrait"
-  venue: CVPR, 2025
+  venue: CVPR 2025
   featured: true
   selected: true
   description: "A method for building an animatable personalized generative avatar from a reference portrait."
@@ -134,7 +179,7 @@
 
 - id: pegasus
   title: "PEGASUS: Personalized Generative 3D Avatars with Composable Attributes"
-  venue: CVPR, 2024
+  venue: CVPR 2024
   selected: true
   description: "A method for constructing a personalized generative 3D face avatar from monocular videos."
   project_page: https://hyunsoocha.github.io/pegasus
