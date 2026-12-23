@@ -16,16 +16,15 @@
 
     <header class="project-header">
       <div class="project-intro">
-        <h1 class="profile-name">{{ title_parts[0] }}</h1>
-        <p class="project-subtitle">{{ title_parts[1] }}</p>
         <div class="pub-venue">
           {{ publication.venue }}
           {% if publication.award %}&middot; <span class="pub-award">{{ publication.award }}</span>{% endif %}
         </div>
+        <h1>{{ title_parts[0] }} <span>{{ title_parts[1] }}</span></h1>
         <div class="pub-authors">
           {% include authors.html %}
         </div>
-        <div class="project-affiliation">Seoul National University</div>
+        <div>Seoul National University</div>
         <div class="pub-links">
           {% for link in page.links %}
           <span><a href="{{ link.url }}">{{ link.name }}</a>{% if link.note %} {{ link.note }}{% endif %}</span>
@@ -38,7 +37,7 @@
         {% else %}
         <img class="project-image" src="{{ page.teaser.image }}" width="{{ page.teaser.width }}" height="{{ page.teaser.height }}" alt="{{ page.teaser.alt }}" fetchpriority="high">
         {% endif %}
-        <p class="project-summary">{{ page.summary }}</p>
+        <p class="project-summary">{{ page.summary | replace: "try-on", '<span class="nowrap">try-on</span>' }}</p>
       </div>
     </header>
 
