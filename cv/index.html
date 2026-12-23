@@ -93,7 +93,7 @@ title: CV
         <h2>Talks and presentations</h2>
         {% for talk in cv.talks %}
         <div class="cv-row">
-          <div class="cv-title">{{ talk.title }}</div>
+          <div class="cv-title"><a href="{{ talk.url }}">{{ talk.title }}</a></div>
           <div class="cv-aside"><div>{{ talk.year }}</div><div>{{ talk.location }}</div></div>
         </div>
         {% endfor %}

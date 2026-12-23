@@ -167,21 +167,6 @@ layout: null
 
   {% include site-script.html %}
   <script>
-    // Active nav link highlighting
-    const sections = document.querySelectorAll('.section[id]');
-    const navAnchors = document.querySelectorAll('.nav-links a[href^="/#"]');
-    window.addEventListener('scroll', () => {
-      let current = '';
-      sections.forEach(sec => {
-        if (window.scrollY >= sec.offsetTop - 120) {
-          current = sec.getAttribute('id');
-        }
-      });
-      navAnchors.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === '/#' + current);
-      });
-    });
-
     // News: the list shows five entries until expanded
     const newsToggle = document.getElementById('news-toggle');
     if (newsToggle) newsToggle.addEventListener('click', () => {

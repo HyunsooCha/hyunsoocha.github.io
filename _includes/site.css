@@ -592,10 +592,6 @@ footer {
 }
 
 @media (max-width: 640px) {
-  .nav-links {
-    display: none;
-  }
-
   .nav-inner,
   .page-container {
     padding-left: 20px;
