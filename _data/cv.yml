@@ -43,7 +43,7 @@ talks:
 
 service:
   - role: Reviewer
-    venues: AAAI (2027), ICLR (2027), 3DV (2027, 2026), ECCV (2026), CVPR (2026), NeurIPS (2026, 2025)
+    venues: AAAI (2027), ICLR (2027), ICML (2027), 3DV (2027, 2026), CVPR (2027, 2026), ECCV (2026), NeurIPS (2026, 2025)
 
 scholarships:
   - name: SNU Graduate Student Instructor (GSI) Scholarship
