@@ -1,5 +1,9 @@
 - date: Dec 2026
   description: >-
+    Released the code, weights and Hugging Face demos of [_Durian_](https://hyunsoocha.github.io/durian) ([demo](https://huggingface.co/spaces/HyunsooCha/Durian)) and [_Vanast_](https://hyunsoocha.github.io/vanast) ([demo](https://huggingface.co/spaces/HyunsooCha/Vanast)).
+
+- date: Dec 2026
+  description: >-
     [_Compact Motion Embeddings_](https://arxiv.org/abs/2611.07481) has been accepted to ICLR 2027.
 
 - date: Sep 2026

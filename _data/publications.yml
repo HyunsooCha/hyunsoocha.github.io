@@ -132,6 +132,7 @@
   description: "Given a portrait and one or more reference images specifying target attributes, Durian generates a portrait animation with attribute transfer in a single-stage pipeline."
   project_page: https://hyunsoocha.github.io/durian/
   github: snuvclab/durian
+  space: HyunsooCha/Durian
   arxiv: 2509.04434
   image_height: 476
   video: true
