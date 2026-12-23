@@ -31,37 +31,33 @@ layout: null
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
 
   <!-- Icons -->
-  <link href="{{ '/css/fontawesome.all.min.css' | relative_url }}" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" rel="stylesheet">
   <script defer src="{{ '/js/fontawesome.all.min.js' | relative_url }}"></script>
 
   <style>
     :root {
-      --brown-50: #fdf8f1;
-      --brown-100: #f0ebe3;
-      --brown-200: #e4ddd2;
-      --brown-300: #d2c9bc;
-      --brown-400: #c49a6c;
-      --brown-500: #a67c52;
-      --brown-600: #8b6340;
-      --brown-700: #6f4e32;
-      --brown-800: #5a3e28;
-      --brown-900: #3d2b1a;
-      --brown-950: #2a1c10;
-
       --text-primary: #1e1913;
       --text-secondary: #5b5247;
       --text-muted: #756c60;
       --bg-primary: #f8f5f0;
-      --bg-card: #fdfbf8;
-      --bg-tag: #f0ebe3;
-      --accent: #a67c52;
-      --accent-hover: #8b6340;
+      --bg-tint: #f0ebe3;
+      --accent: #8b6340;
+      --accent-hover: #6f4e32;
       --border: #e4ddd2;
-      --shadow: rgba(30, 25, 19, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --text-primary: #eee7dc;
+      --text-secondary: #aaa194;
+      --text-muted: #8c8477;
+      --bg-primary: #14110d;
+      --bg-tint: #25211b;
+      --accent: #c49a6c;
+      --accent-hover: #d4b896;
+      --border: #302b25;
     }
 
     * {
@@ -70,21 +66,43 @@ layout: null
       box-sizing: border-box;
     }
 
-    html, body, nav, .pub-card, .exp-card, .social-icon, .interest-tag,
-    .pub-link, .news-toggle, .theme-toggle {
-      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-    }
-
     html {
       scroll-behavior: smooth;
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 24px;
       background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.7;
+      color: var(--text-secondary);
       -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 4px;
     }
 
     /* ── Navigation ── */
@@ -92,317 +110,169 @@ layout: null
       position: fixed;
       top: 0;
       width: 100%;
-      background: rgba(248, 245, 240, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 100;
+      background: var(--bg-primary);
       border-bottom: 1px solid var(--border);
-      transition: box-shadow 0.3s ease;
-    }
-
-    nav.scrolled {
-      box-shadow: 0 2px 20px var(--shadow);
+      z-index: 100;
     }
 
     .nav-inner {
-      max-width: 1200px;
+      max-width: 1120px;
+      height: 56px;
       margin: 0 auto;
-      padding: 0.8rem 2rem;
+      padding: 0 32px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 0.8rem;
+      gap: 24px;
     }
 
     .nav-name {
+      margin-right: auto;
       font-family: 'Playfair Display', serif;
-      font-weight: 700;
-      font-size: 1.2rem;
+      font-weight: 600;
+      font-size: 18px;
       color: var(--text-primary);
-      text-decoration: none;
     }
 
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 24px;
       list-style: none;
+      font-size: 14px;
     }
 
     .nav-links a {
       color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-      letter-spacing: 0.01em;
     }
 
+    .nav-name:hover,
     .nav-links a:hover,
     .nav-links a.active {
       color: var(--accent);
+      text-decoration: none;
     }
 
-    /* ── Page Layout ── */
+    .theme-toggle {
+      width: 32px;
+      height: 32px;
+      margin-right: -8px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .theme-toggle:hover {
+      color: var(--accent);
+    }
+
+    [data-theme="light"] .icon-sun,
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    /* ── Page layout ── */
     .page-container {
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 5.5rem 2rem 2rem;
+      padding: 104px 32px 64px;
       display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 3.5rem;
+      grid-template-columns: 280px 1fr;
+      gap: 56px;
       align-items: start;
     }
 
-    /* ── Left Sidebar (sticky) ── */
     .profile {
       position: sticky;
-      top: 5rem;
-      padding: 2rem 0;
+      top: 104px;
     }
 
     .profile-photo {
-      width: 220px;
-      height: 220px;
+      display: block;
+      width: 208px;
+      height: 208px;
       border-radius: 50%;
       object-fit: cover;
-      border: 4px solid var(--brown-200);
-      box-shadow: 0 8px 30px var(--shadow);
-      margin-bottom: 1.5rem;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .profile-photo:hover {
-      transform: scale(1.03);
-      box-shadow: 0 12px 40px rgba(30, 25, 19, 0.15);
+      margin-bottom: 24px;
     }
 
     .profile-name {
       font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      font-weight: 700;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 40px;
       color: var(--text-primary);
-      margin-bottom: 0.25rem;
-      line-height: 1.2;
+      margin-bottom: 4px;
     }
 
-    .profile-role {
-      font-size: 1rem;
-      color: var(--accent);
-      font-weight: 500;
-      margin-bottom: 0.15rem;
-    }
-
-    .profile-org {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-    }
-
-    .profile-email {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-bottom: 1.2rem;
-      transition: color 0.2s;
-    }
-
-    .profile-email:hover {
-      color: var(--accent);
-    }
-
-    /* Social icons row */
     .social-icons {
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.8rem;
+      gap: 12px;
+      margin: 16px 0 32px -4px;
     }
 
     .social-icon {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      width: 28px;
+      height: 28px;
+      font-size: 18px;
       color: var(--text-secondary);
-      font-size: 1.05rem;
-      text-decoration: none;
-      transition: all 0.2s ease;
     }
 
     .social-icon:hover {
-      background: var(--brown-100);
-      border-color: var(--brown-300);
-      color: var(--accent-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px var(--shadow);
+      color: var(--accent);
+      text-decoration: none;
     }
 
-    /* Research Interests */
-    .sidebar-section-title {
-      font-size: 0.75rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-muted);
-      margin-bottom: 0.7rem;
-    }
-
-    .interest-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .interest-tag {
-      display: inline-block;
-      font-size: 0.8rem;
+    .interests-title {
+      font-size: 14px;
       font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-tag);
-      border: 1px solid var(--border);
-      padding: 0.3rem 0.75rem;
-      border-radius: 100px;
-      transition: all 0.2s ease;
+      color: var(--text-primary);
+      margin-bottom: 4px;
     }
 
-    .interest-tag:hover {
-      background: var(--brown-200);
-      border-color: var(--brown-300);
-      color: var(--accent-hover);
+    .interests {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 14px;
     }
 
-    /* ── Right Content ── */
+    .interest:hover {
+      color: var(--accent);
+    }
+
+    /* ── Content ── */
     .content {
-      padding: 2rem 0 4rem;
       min-width: 0;
     }
 
     .section {
-      margin-bottom: 3rem;
+      margin-bottom: 64px;
+      scroll-margin-top: 88px;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .section-header h2 {
+    .section h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      font-weight: 700;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 32px;
       color: var(--text-primary);
-      white-space: nowrap;
-    }
-
-    .section-header::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, var(--border), transparent);
-    }
-
-    /* About */
-    .about-text {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      line-height: 1.85;
+      margin-bottom: 16px;
     }
 
     .about-text p + p {
-      margin-top: 0.9rem;
+      margin-top: 12px;
     }
 
-    .about-text a {
+    .text-button {
+      font-size: 14px;
       color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
     }
 
-    .about-text a:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    /* Experience */
-    .exp-card {
-      display: flex;
-      gap: 1.2rem;
-      padding: 1.2rem 1.4rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 1rem;
-      align-items: center;
-      transition: all 0.3s ease;
-    }
-
-    .exp-card:hover {
-      box-shadow: 0 6px 24px var(--shadow);
-      transform: translateY(-2px);
-      border-color: var(--brown-300);
-    }
-
-    .exp-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 14px;
-      object-fit: contain;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 6px;
-      flex-shrink: 0;
-    }
-
-    .exp-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .exp-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.15rem;
-    }
-
-    .exp-org {
-      font-size: 0.88rem;
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    .exp-org a {
-      color: inherit;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s;
-    }
-
-    .exp-org a:hover {
-      border-bottom-color: var(--accent);
-    }
-
-    .exp-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-top: 0.3rem;
-      line-height: 1.5;
-    }
-
-    .exp-period {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.2rem;
+    .text-button:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     /* News */
@@ -411,240 +281,155 @@ layout: null
     }
 
     .news-list li {
-      padding: 0.6rem 0;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      display: flex;
-      gap: 1rem;
-      align-items: baseline;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 16px;
+      margin-bottom: 8px;
+    }
+
+    .news-list.collapsed li:nth-child(n+6) {
+      display: none;
     }
 
     .news-date {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 14px;
       color: var(--text-muted);
-      white-space: nowrap;
-      min-width: 80px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .news-list li a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
+    .news-list em {
+      font-style: normal;
     }
 
-    .news-list li a:hover {
-      text-decoration: underline;
+    #news-toggle {
+      margin-left: 88px;
     }
 
-    .news-toggle {
-      display: inline-block;
-      margin-top: 0.8rem;
-      padding: 0.4rem 1rem;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--accent);
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .news-toggle:hover {
-      background: var(--brown-100);
-      border-color: var(--brown-300);
-    }
-
-    /* Publication Card */
-    .pub-card {
+    /* Experience */
+    .exp-item {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 1.5rem;
-      padding: 1.5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      margin-bottom: 1.2rem;
-      transition: all 0.3s ease;
-      align-items: stretch;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
     }
 
-    .pub-card:hover {
-      box-shadow: 0 8px 30px var(--shadow);
-      transform: translateY(-2px);
-      border-color: var(--brown-300);
+    .exp-item + .exp-item {
+      margin-top: 24px;
     }
 
-    .pub-card.highlight {
-      border-left: 3px solid var(--accent);
-      background: linear-gradient(to right, #faf6f0 0%, #faf6f0 280px, var(--bg-card) 320px);
+    .exp-logo {
+      width: 56px;
+      height: 56px;
+      padding: 4px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #ffffff;
     }
 
-    .pub-card.highlight:hover {
-      border-color: var(--brown-300);
-      border-left-color: var(--accent-hover);
+    .exp-title {
+      font-weight: 500;
+      color: var(--text-primary);
     }
 
-    @keyframes pub-flash {
-      0%   { box-shadow: 0 0 0 0 rgba(166, 124, 82, 0); }
-      10%  { box-shadow: 0 0 0 5px rgba(166, 124, 82, 0.6); }
-      30%  { box-shadow: 0 0 24px 5px rgba(166, 124, 82, 0.4); }
-      60%  { box-shadow: 0 0 14px 3px rgba(166, 124, 82, 0.25); }
-      100% { box-shadow: 0 0 0 0 rgba(166, 124, 82, 0); }
-    }
-
-    .pub-card--flash {
-      animation: pub-flash 3s ease-out;
-    }
-
-    /* Selected vs. all publications toggle */
-    .pub-extra { display: none; }
-    #publications.show-all .pub-extra { display: grid; }
-
-    .pub-toggle {
-      flex-shrink: 0;
-      order: 1;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.85rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
+    .exp-period,
+    .exp-desc {
+      font-size: 13px;
+      line-height: 20px;
       color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.78rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      font-variant-numeric: tabular-nums;
     }
 
-    .pub-toggle:hover {
-      color: var(--accent);
-      border-color: var(--brown-300);
+    .exp-desc {
+      margin-top: 4px;
     }
 
-    .pub-toggle i {
-      font-size: 0.72rem;
-      transition: transform 0.2s ease;
+    /* Publications */
+    .pub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
     }
 
-    .pub-toggle[aria-expanded="true"] i {
-      transform: rotate(180deg);
+    .pub {
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    #publications:not(.show-all) .pub-extra {
+      display: none;
     }
 
     .pub-image {
       position: relative;
-      border-radius: 0;
+      border-radius: 4px;
       overflow: hidden;
       background: #ffffff;
-      min-height: 0;
     }
 
     .pub-image img {
+      display: block;
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      transition: transform 0.4s ease;
-    }
-
-    .pub-card:hover .pub-image--no-video img {
-      transform: scale(1.05);
+      height: auto;
     }
 
     .pub-image video {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       opacity: 0;
-      z-index: 2;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.18s ease;
     }
 
     .pub-image:hover video {
       opacity: 1;
     }
 
-    .pub-content {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
     .pub-venue {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 400;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pub-award {
       color: var(--accent);
-      background: var(--bg-tag);
-      padding: 0.25rem 0.7rem;
-      border-radius: 100px;
-      margin-bottom: 0.6rem;
-      width: fit-content;
-      letter-spacing: 0.03em;
-    }
-
-    .pub-venue .award {
-      color: #c0392b;
       font-weight: 500;
-      margin-left: 0.5em;
-    }
-
-    .pub-badge {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 100px;
-      margin-left: 0.4em;
-      letter-spacing: 0.03em;
-      vertical-align: middle;
-    }
-
-    .pub-badge.badge-highlight {
-      color: #fff;
-      background: #c0392b;
-    }
-
-    .pub-badge.badge-oral {
-      color: #fff;
-      background: #2980b9;
-    }
-
-    .pub-badge.badge-spotlight {
-      color: #fff;
-      background: #8e44ad;
     }
 
     .pub-title {
-      font-size: 1.05rem;
+      font-size: 16px;
       font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.4rem;
-      line-height: 1.4;
+      line-height: 24px;
+      margin-bottom: 4px;
     }
 
     .pub-title a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 0.2s;
+      color: var(--text-primary);
     }
 
     .pub-title a:hover {
       color: var(--accent);
+      text-decoration: none;
     }
 
-    .pub-authors {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-      line-height: 1.6;
+    .pub-authors,
+    .pub-desc,
+    .pub-links {
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .pub-authors a {
+      color: inherit;
+    }
+
+    .pub-authors a:hover {
+      color: var(--accent);
     }
 
     .pub-authors .me {
@@ -652,252 +437,96 @@ layout: null
       font-weight: 600;
     }
 
-    .pub-authors a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .pub-authors a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .pub-authors .pub-equal-contrib {
+    .pub-note {
       display: block;
-      font-size: 0.78rem;
-      font-style: italic;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-top: 0.15rem;
     }
 
     .pub-desc {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 0.8rem;
-      line-height: 1.6;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .pub-tags {
-      display: flex;
-      gap: 0.35rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.6rem;
-    }
-
-    .pub-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--accent);
-      background: transparent;
-      border: 1px solid var(--brown-200);
-      padding: 0.15rem 0.55rem;
-      border-radius: 100px;
-      letter-spacing: 0.02em;
+      margin-top: 8px;
+      color: var(--text-muted);
     }
 
     .pub-links {
       display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 8px;
     }
 
-    .pub-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      padding: 0.3rem 0.7rem;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-tag);
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
+    @keyframes pub-found {
+      0%, 40% { background-color: var(--bg-tint); }
+      100% { background-color: transparent; }
     }
 
-    .pub-link:hover {
-      background: var(--brown-200);
-      color: var(--accent-hover);
+    .pub--found {
+      animation: pub-found 1.6s ease-out;
     }
 
-    .pub-link i {
-      font-size: 0.85rem;
-    }
-
-    /* Footer */
     footer {
-      padding: 2rem 0;
+      padding: 24px 0;
       text-align: center;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-text {
-      font-size: 0.82rem;
+      font-size: 13px;
       color: var(--text-muted);
-    }
-
-    .footer-text a {
-      color: var(--accent);
-      text-decoration: none;
+      border-top: 1px solid var(--border);
     }
 
     /* ── Responsive ── */
     @media (max-width: 900px) {
       .page-container {
         grid-template-columns: 1fr;
-        gap: 0;
-        padding-top: 4.5rem;
+        gap: 48px;
+        padding-top: 88px;
       }
 
       .profile {
-        position: relative;
-        top: auto;
+        position: static;
         text-align: center;
-        padding: 2rem 0 1rem;
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 1rem;
       }
 
       .profile-photo {
-        margin-left: auto;
-        margin-right: auto;
-        display: block;
-        width: 180px;
-        height: 180px;
+        width: 160px;
+        height: 160px;
+        margin: 0 auto 16px;
       }
 
       .social-icons {
         justify-content: center;
+        margin: 16px 0 24px;
       }
 
-      .interest-tags {
+      .interests {
+        flex-flow: row wrap;
         justify-content: center;
-      }
-
-      .pub-card {
-        grid-template-columns: 1fr;
-        padding: 1.2rem;
-      }
-
-      .pub-image {
-        aspect-ratio: 16/9;
-        min-height: auto;
+        gap: 4px 16px;
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 640px) {
       .nav-links {
         display: none;
       }
 
+      .nav-inner,
       .page-container {
-        padding-left: 1.2rem;
-        padding-right: 1.2rem;
+        padding-left: 20px;
+        padding-right: 20px;
       }
 
-      .profile-name {
-        font-size: 1.6rem;
+      .pub {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
     }
 
-    /* Animate on scroll */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
 
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ── Dark Mode ── */
-    [data-theme="dark"] {
-      --text-primary: #eee7dc;
-      --text-secondary: #aaa194;
-      --text-muted: #8c8477;
-      --bg-primary: #14110d;
-      --bg-card: #1b1814;
-      --bg-tag: #25211b;
-      --accent: #c49a6c;
-      --accent-hover: #d4b896;
-      --border: #302b25;
-      --shadow: rgba(0, 0, 0, 0.3);
-      --brown-100: #25211b;
-      --brown-200: #302b25;
-      --brown-300: #3e382f;
-    }
-
-    [data-theme="dark"] nav {
-      background: rgba(20, 17, 13, 0.85);
-    }
-
-    [data-theme="dark"] .pub-card.highlight {
-      background: linear-gradient(to right, #221d17 0%, #221d17 280px, var(--bg-card) 320px);
-    }
-
-    [data-theme="dark"] .exp-logo {
-      background: #25211b;
-    }
-
-    [data-theme="dark"] .pub-image {
-      background: #25211b;
-    }
-
-    /* Keep images normal — no invert */
-    [data-theme="dark"] img {
-      filter: none;
-    }
-
-    [data-theme="dark"] .profile-photo {
-      border-color: var(--brown-300);
-    }
-
-    /* ── Theme Toggle Button ── */
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 1rem;
-      transition: all 0.2s ease;
-      padding: 0;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    .theme-toggle:hover {
-      background: var(--brown-100);
-      border-color: var(--brown-300);
-      color: var(--accent-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px var(--shadow);
-    }
-
-    .theme-toggle .icon-sun,
-    .theme-toggle .icon-moon {
-      display: none;
-    }
-
-    [data-theme="light"] .theme-toggle .icon-moon {
-      display: inline;
-    }
-
-    [data-theme="dark"] .theme-toggle .icon-sun {
-      display: inline;
+      .pub-image video {
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -908,19 +537,17 @@ layout: null
   <nav id="navbar">
     <div class="nav-inner">
       <a href="#" class="nav-name">{{ site.name }}</a>
-      <div style="display:flex;align-items:center;gap:1.5rem;">
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#news">News</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="cv/Hyunsoo_Cha_Resume_CV.pdf" target="_blank">CV</a></li>
-        </ul>
-        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
-          <i class="fas fa-sun icon-sun"></i>
-          <i class="fas fa-moon icon-moon"></i>
-        </button>
-      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="cv/Hyunsoo_Cha_Resume_CV.pdf" target="_blank">CV</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="fas fa-sun icon-sun"></i>
+        <i class="fas fa-moon icon-moon"></i>
+      </button>
     </div>
   </nav>
 
@@ -931,32 +558,32 @@ layout: null
     <aside class="profile">
       <img class="profile-photo" src="{{ '/images/portrait_2022.jpg' | relative_url }}" alt="{{ site.name }}" />
       <h1 class="profile-name">{{ site.name }}</h1>
-      <div class="profile-role">{{ site.position }}</div>
-      <div class="profile-org">Seoul National University</div>
+      <div>{{ site.position }}</div>
+      <div>Seoul National University</div>
 
       <div class="social-icons">
-        <a class="social-icon" href="mailto:{{ site.email }}" title="Email">
+        <a class="social-icon" href="mailto:{{ site.email }}" title="Email" aria-label="Email">
           <i class="fas fa-envelope"></i>
         </a>
-        <a class="social-icon" href="cv/Hyunsoo_Cha_Resume_CV.pdf" target="_blank" title="CV">
+        <a class="social-icon" href="cv/Hyunsoo_Cha_Resume_CV.pdf" target="_blank" title="CV" aria-label="CV">
           <i class="fas fa-file"></i>
         </a>
-        <a class="social-icon" href="https://scholar.google.com/citations?user={{ site.google_scholar }}" title="Google Scholar">
+        <a class="social-icon" href="https://scholar.google.com/citations?user={{ site.google_scholar }}" title="Google Scholar" aria-label="Google Scholar">
           <i class="ai ai-google-scholar"></i>
         </a>
-        <a class="social-icon" href="https://github.com/{{ site.github_username }}" title="GitHub">
+        <a class="social-icon" href="https://github.com/{{ site.github_username }}" title="GitHub" aria-label="GitHub">
           <i class="fab fa-github"></i>
         </a>
-        <a class="social-icon" href="https://x.com/{{ site.x_username }}" title="X / Twitter">
+        <a class="social-icon" href="https://x.com/{{ site.x_username }}" title="X / Twitter" aria-label="X / Twitter">
           <i class="fab fa-twitter"></i>
         </a>
-        <a class="social-icon" href="https://linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn">
+        <a class="social-icon" href="https://linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn" aria-label="LinkedIn">
           <i class="fab fa-linkedin"></i>
         </a>
       </div>
 
-      <div class="sidebar-section-title">Research Interests</div>
-      <div class="interest-tags">
+      <div class="interests-title">Research interests</div>
+      <div class="interests">
         {% assign all_tags = "" %}
         {% for pub in site.data.publications %}
           {% for tag in pub.tags %}
@@ -971,7 +598,7 @@ layout: null
         {% endfor %}
         {% assign tag_list = all_tags | split: "|" | sort %}
         {% for tag in tag_list %}
-          <span class="interest-tag" data-tag="{{ tag }}" style="cursor:pointer;">{{ tag }}</span>
+          <button type="button" class="interest" data-tag="{{ tag }}">{{ tag }}</button>
         {% endfor %}
       </div>
     </aside>
@@ -981,36 +608,36 @@ layout: null
 
       <!-- About -->
       <section class="section" id="about">
-        <div class="section-header"><h2>About</h2></div>
-        <div class="about-text fade-in">
+        <h2>About</h2>
+        <div class="about-text">
           {{ site.description | markdownify }}
         </div>
       </section>
 
       <!-- News -->
       <section class="section" id="news">
-        <div class="section-header"><h2>News</h2></div>
-        <ul class="news-list" id="news-list">
+        <h2>News</h2>
+        <ul class="news-list collapsed" id="news-list">
           {% for news in site.data.news %}
-          <li class="fade-in">
+          <li>
             <span class="news-date">{{ news.date }}</span>
             <span>{{ news.description | markdownify | remove: '<p>' | remove: '</p>' }}</span>
           </li>
           {% endfor %}
         </ul>
-        <button class="news-toggle" id="news-toggle" style="display:none;" onclick="toggleNews()">Show more</button>
+        {% if site.data.news.size > 5 %}<button type="button" class="text-button" id="news-toggle" aria-expanded="false" aria-controls="news-list">Show more</button>{% endif %}
       </section>
 
       <!-- Experience -->
       <section class="section" id="experience">
-        <div class="section-header"><h2>Experience</h2></div>
+        <h2>Experience</h2>
 
         {% for exp in site.data.experience %}
-        <div class="exp-card fade-in">
+        <div class="exp-item">
           <img class="exp-logo" src="{{ '/images/' | append: exp.logo | relative_url }}" alt="{{ exp.organization }}" />
-          <div class="exp-info">
+          <div>
             <div class="exp-title">{{ exp.title }}</div>
-            <div class="exp-org">
+            <div>
               {% if exp.url %}
                 <a href="{{ exp.url }}" target="_blank" rel="noopener">{{ exp.organization }}</a>
               {% else %}
@@ -1030,19 +657,16 @@ layout: null
       <section class="section show-all" id="publications">
         {% assign extra_count = 0 %}
         {% for p in site.data.publications %}{% unless p.selected %}{% assign extra_count = extra_count | plus: 1 %}{% endunless %}{% endfor %}
-        <div class="section-header">
+        <div class="pub-header">
           <h2>Publications</h2>
           {% if extra_count > 0 %}
-          <button type="button" class="pub-toggle" aria-expanded="true" onclick="togglePublications(this)">
-            <span class="pub-toggle-label">Show selected</span>
-            <i class="fas fa-chevron-down"></i>
-          </button>
+          <button type="button" class="text-button" id="pub-toggle" aria-expanded="true">Show selected</button>
           {% endif %}
         </div>
 
         {% for publication in site.data.publications %}
-        <div class="pub-card fade-in{% if publication.featured %} highlight{% endif %}{% unless publication.selected %} pub-extra{% endunless %}" data-tags="{{ publication.tags | join: '|' }}">
-          <div class="pub-image {% unless publication.image_mouseover contains "mp4" %}pub-image--no-video{% endunless %}">
+        <article class="pub{% unless publication.selected %} pub-extra{% endunless %}" data-tags="{{ publication.tags | join: '|' }}">
+          <div class="pub-image">
             {% if publication.image_mouseover contains "mp4" %}
             <video preload="auto" playsinline loop muted>
               <source src="./images/{{ publication.image_mouseover }}" type="video/mp4">
@@ -1050,16 +674,14 @@ layout: null
             {% endif %}
             <img alt="{{ publication.title }}" src="./images/{{ publication.image }}" />
           </div>
-          <div class="pub-content">
-            <span class="pub-venue">
+          <div>
+            <div class="pub-venue">
               {{ publication.venue }}
-              {% for award in publication.awards %}
-                <span class="award">{{ award }}</span>
-              {% endfor %}
-              {% if publication.highlight %}<span class="pub-badge badge-highlight">Highlight</span>{% endif %}
-              {% if publication.oral %}<span class="pub-badge badge-oral">Oral</span>{% endif %}
-              {% if publication.spotlight %}<span class="pub-badge badge-spotlight">Spotlight</span>{% endif %}
-            </span>
+              {% for award in publication.awards %}&middot; <span class="pub-award">{{ award }}</span>{% endfor %}
+              {% if publication.highlight %}&middot; <span class="pub-award">Highlight</span>{% endif %}
+              {% if publication.oral %}&middot; <span class="pub-award">Oral</span>{% endif %}
+              {% if publication.spotlight %}&middot; <span class="pub-award">Spotlight</span>{% endif %}
+            </div>
             <h3 class="pub-title">
               <a href="{% if publication.project_page %}{{ publication.project_page }}{% else %}https://arxiv.org/abs/{{ publication.arxiv }}{% endif %}">{{ publication.title }}</a>
             </h3>
@@ -1076,38 +698,22 @@ layout: null
                   <span>{{ author.first_name }} {{ author.middle_name }} {{ author.last_name }}{{ star }}</span>{% if forloop.last == false %}, {% endif %}
                 {% endif %}
               {% endfor %}
-              {% if publication.equal_contrib %}<span class="pub-equal-contrib">* Equal contribution</span>{% endif %}
-              {% if publication.footnote %}<span class="pub-equal-contrib">† {{ publication.footnote }}</span>{% endif %}
+              {% if publication.equal_contrib %}<span class="pub-note">* Equal contribution</span>{% endif %}
+              {% if publication.footnote %}<span class="pub-note">† {{ publication.footnote }}</span>{% endif %}
             </div>
             <p class="pub-desc">{{ publication.description }}</p>
-            {% if publication.tags %}
-            {% assign sorted_tags = publication.tags | sort %}
-            <div class="pub-tags">
-              {% for tag in sorted_tags %}
-                <span class="pub-tag">{{ tag }}</span>
-              {% endfor %}
-            </div>
-            {% endif %}
             <div class="pub-links">
               {% if publication.project_page %}
-              <a class="pub-link" href="{{ publication.project_page }}">
-                <i class="fas fa-globe-asia"></i> Project
-              </a>
+              <a href="{{ publication.project_page }}">Project</a>
               {% endif %}
-              <a class="pub-link" href="https://arxiv.org/pdf/{{ publication.arxiv }}.pdf">
-                <i class="fas fa-file-pdf"></i> PDF
-              </a>
-              <a class="pub-link" href="https://arxiv.org/abs/{{ publication.arxiv }}">
-                <i class="ai ai-arxiv"></i> arXiv
-              </a>
+              <a href="https://arxiv.org/pdf/{{ publication.arxiv }}.pdf">PDF</a>
+              <a href="https://arxiv.org/abs/{{ publication.arxiv }}">arXiv</a>
               {% if publication.github %}
-              <a class="pub-link" href="https://github.com/{{ publication.github }}">
-                <i class="fab fa-github"></i> Code
-              </a>
+              <a href="https://github.com/{{ publication.github }}">Code</a>
               {% endif %}
             </div>
           </div>
-        </div>
+        </article>
         {% endfor %}
       </section>
 
@@ -1115,27 +721,9 @@ layout: null
   </div><!-- .page-container -->
 
   <!-- Footer -->
-  <footer>
-    <div class="footer-text">&copy; {{ 'now' | date: '%Y' }} {{ site.name }}</div>
-  </footer>
+  <footer>&copy; {{ 'now' | date: '%Y' }} {{ site.name }}</footer>
 
   <script>
-    // Navbar scroll effect
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      navbar.classList.toggle('scrolled', window.scrollY > 10);
-    });
-
-    // Fade-in on scroll
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
     // Active nav link highlighting
     const sections = document.querySelectorAll('.section[id]');
     const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
@@ -1151,74 +739,42 @@ layout: null
       });
     });
 
-    // News: show only first 5
-    (function() {
-      const items = document.querySelectorAll('#news-list li');
-      const btn = document.getElementById('news-toggle');
-      if (items.length > 5) {
-        for (let i = 5; i < items.length; i++) {
-          items[i].style.display = 'none';
-        }
-        btn.style.display = 'inline-block';
-      }
-    })();
+    // News: the list shows five entries until expanded
+    const newsToggle = document.getElementById('news-toggle');
+    if (newsToggle) newsToggle.addEventListener('click', () => {
+      const collapsed = document.getElementById('news-list').classList.toggle('collapsed');
+      newsToggle.textContent = collapsed ? 'Show more' : 'Show less';
+      newsToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
 
-    function toggleNews() {
-      const items = document.querySelectorAll('#news-list li');
-      const btn = document.getElementById('news-toggle');
-      const isExpanded = btn.textContent === 'Show less';
-      for (let i = 5; i < items.length; i++) {
-        items[i].style.display = isExpanded ? 'none' : 'flex';
-        if (!isExpanded) items[i].classList.add('visible');
-      }
-      btn.textContent = isExpanded ? 'Show more' : 'Show less';
+    // Publications: all or selected
+    const pubSection = document.getElementById('publications');
+    const pubToggle = document.getElementById('pub-toggle');
+    function setAllPublications(all) {
+      pubSection.classList.toggle('show-all', all);
+      pubToggle.textContent = all ? 'Show selected' : 'Show all';
+      pubToggle.setAttribute('aria-expanded', String(all));
     }
+    if (pubToggle) pubToggle.addEventListener('click', () => {
+      setAllPublications(!pubSection.classList.contains('show-all'));
+    });
 
-    // Toggle between selected and all publications
-    function togglePublications(btn) {
-      const section = document.getElementById('publications');
-      const expanded = section.classList.toggle('show-all');
-      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      btn.querySelector('.pub-toggle-label').textContent =
-        expanded ? 'Show selected' : 'Show all';
-      if (expanded) {
-        // These cards were display:none, so the fade-in observer never fired
-        section.querySelectorAll('.pub-extra.fade-in:not(.visible)')
-          .forEach(el => el.classList.add('visible'));
-      }
-      if (!expanded) {
-        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    // Interest tag click → scroll through matching publications sequentially
-    const tagClickState = {};
-    document.querySelectorAll('.interest-tag[data-tag]').forEach(tag => {
-      tag.addEventListener('click', () => {
-        const target = tag.getAttribute('data-tag');
-        const matches = Array.from(document.querySelectorAll('.pub-card[data-tags*="' + target + '"]'));
-        if (matches.length === 0) return;
-
-        if (!(target in tagClickState)) tagClickState[target] = 0;
-        const idx = tagClickState[target] % matches.length;
-        tagClickState[target] = idx + 1;
-
-        const match = matches[idx];
-        // Reveal hidden (non-selected) cards so the match is visible
-        if (match.classList.contains('pub-extra')) {
-          const section = document.getElementById('publications');
-          if (!section.classList.contains('show-all')) {
-            const btn = section.querySelector('.pub-toggle');
-            if (btn) togglePublications(btn);
-          }
-        }
-        match.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        match.classList.remove('pub-card--flash');
+    // Research interest: step through the matching publications
+    const nextMatch = {};
+    document.querySelectorAll('.interest').forEach(button => {
+      button.addEventListener('click', () => {
+        const tag = button.dataset.tag;
+        const matches = Array.from(document.querySelectorAll('.pub'))
+          .filter(pub => pub.dataset.tags.split('|').includes(tag));
+        const index = (nextMatch[tag] || 0) % matches.length;
+        nextMatch[tag] = index + 1;
+        const match = matches[index];
+        if (match.classList.contains('pub-extra')) setAllPublications(true);
+        match.scrollIntoView({ block: 'center' });
+        match.classList.remove('pub--found');
         void match.offsetWidth;
-        match.classList.add('pub-card--flash');
-        match.addEventListener('animationend', () => {
-          match.classList.remove('pub-card--flash');
-        }, { once: true });
+        match.classList.add('pub--found');
+        match.addEventListener('animationend', () => match.classList.remove('pub--found'), { once: true });
       });
     });
 
