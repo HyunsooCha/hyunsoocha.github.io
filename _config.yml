@@ -2,10 +2,20 @@ name: Hyunsoo Cha
 position: PhD Student
 email: 243stephen@snu.ac.kr
 description: >-
-  I am Hyunsoo Cha, a PhD student at [Seoul National University](https://en.snu.ac.kr/index.html), advised by Prof. [Hanbyul Joo](https://jhugestar.github.io/). I am currently a Research Scientist Intern at [NVIDIA AI-Mediated Reality and Interaction Research Group (AMRI)](https://research.nvidia.com/labs/amri/) in Santa Clara, CA, where I have been fortunate to work with [Shalini De Mello](https://research.nvidia.com/person/shalini-de-mello), [Seonwook Park](https://swook.net/), [Amrita Mazumdar](https://amritamaz.net/), [Koki Nagano](https://luminohope.org/), Rajarshi Roy, and [Christian Jacobsen](https://research.nvidia.com/person/christian-jacobsen).
+  I am a PhD student at [Seoul National University](https://en.snu.ac.kr/index.html), advised by Prof. [Hanbyul Joo](https://jhugestar.github.io/). I am also a Research Scientist Intern at [NVIDIA AI-Mediated Reality and Interaction Research Group (AMRI)](https://research.nvidia.com/labs/amri/) in Santa Clara, CA, where I have been fortunate to work with [Shalini De Mello](https://research.nvidia.com/person/shalini-de-mello), [Seonwook Park](https://swook.net/), [Amrita Mazumdar](https://amritamaz.net/), [Koki Nagano](https://luminohope.org/), Rajarshi Roy, and [Christian Jacobsen](https://research.nvidia.com/person/christian-jacobsen).
 
 
-  My long-term research goal is to build virtual worlds in which humans and intelligent agents interact, with agents that perceive, represent, and assist people in their everyday lives. Toward this vision, I develop generative models that capture human appearance, motion, and behavior, serving as a foundation for embodied agents that can understand and collaborate with people.
+  My long-term research goal is to build virtual worlds in which humans and intelligent agents interact, with agents that perceive, represent, and assist people in their everyday lives. Toward this vision, I develop generative models of people and of the worlds they act in, as a foundation for embodied agents that can understand and collaborate with people. My research follows two directions.
+
+
+  **(1) Generative humans:** How can we create a person from a portrait or a video, and then change how they look and move? I study this through personalized 3D avatars ([PEGASUS](/pegasus/), [PERSE](/perse/)), portrait and whole-body animation ([Durian](/durian/), [Compact Motion Embeddings](https://arxiv.org/abs/2611.07481)), and virtual try-on ([Vanast](/vanast/)).
+
+
+  **(2) Interactive worlds:** How can a model simulate the surroundings of people and robots, and stay consistent as they act? I contribute to world models for egocentric, multi-person, and robot views ([EgoUniVerse](https://kyungwoncho.github.io/EgoUniVerse/), [Twin-in-the-Loop](https://twin-in-the-loop.github.io/), [RoFacto](https://bjkim95.github.io/rofacto/)) and to simulation-ready 3D scene reconstruction ([SimuScene](https://snuvclab.github.io/SimuScene/)).
+
+
+  Before my PhD, I received my B.S. in Electrical Engineering from Yonsei University and was an intern at the DRAM Solution Team of Samsung Electronics.
+
 x_username: hyunssu_cha
 github_username: hyunsoocha
 google_scholar: bbSsAZcAAAAJ
