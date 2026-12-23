@@ -111,6 +111,7 @@
   description: "Given a human image and one or more garment images, our method generates virtual try-on with human image animation conditioned on a pose video while preserving identity."
   project_page: https://hyunsoocha.github.io/vanast/
   github: snuvclab/vanast
+  space: HyunsooCha/Vanast
   arxiv: 2604.04934
   image_height: 476
   video: true

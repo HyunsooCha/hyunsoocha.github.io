@@ -150,6 +150,9 @@ layout: null
               {% if publication.github %}
               <a href="https://github.com/{{ publication.github }}">Code</a>
               {% endif %}
+              {% if publication.space %}
+              <a href="https://huggingface.co/spaces/{{ publication.space }}">Demo</a>
+              {% endif %}
             </div>
           </div>
         </article>
