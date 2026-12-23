@@ -1,0 +1,4 @@
+Subsets of Inter (Copyright The Inter Project Authors, https://github.com/rsms/inter)
+and Playfair Display (Copyright The Playfair Display Project Authors,
+https://github.com/clauseggers/Playfair-Display).
+Both fonts are licensed under the SIL Open Font License 1.1: https://openfontlicense.org

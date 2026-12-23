@@ -3,12 +3,25 @@
 - Borrowed a template from keunhong.github.io and modified it
 - Thank you very much for sharing the awesome template.
 
+## Structure
+
+- `index.html` is the homepage and `cv/index.html` is the web CV. They share `_includes/`.
+- `_data/publications.yml`, `authors.yml` and `experience.yml` feed both pages. `news.yml`
+  feeds the homepage, and `cv.yml` holds the facts that only the CV shows.
+- `scripts/teaser.sh <id> <image> [video]` makes the light teaser files in `media/` for the
+  paper with that `id`. Set `image_height`, and `video: true` when there is a video.
+- `images/` keeps files that other sites or the project pages load directly:
+  `durian.mp4`, `pegasus.mp4`, `pegasus.jpeg`, `perse.mp4`, `vanast.mp4` and `hs_logo.svg`.
+  Do not delete or rename them.
+- Icons are inline SVG from [Font Awesome Free 5.15.1](https://fontawesome.com/license/free)
+  (CC BY 4.0) and [Academicons](https://jpswalsh.github.io/academicons/) (SIL OFL 1.1).
+
 ## Career updates
 
-The editable CV lives in `~/GitHub/writing/career/cv`.
+The editable CV lives in `~/GitHub/Writing/career/cv`. The web CV and the PDF show the same facts.
 Follow the [shared CV and homepage synchronization policy](~/Agents/writing/career.md)
 for every CV or homepage career update. It owns the requirements for keeping
-career facts and the downloadable CV synchronized across both repositories.
+career facts, the web CV and the downloadable CV synchronized across both repositories.
 
 # License
 

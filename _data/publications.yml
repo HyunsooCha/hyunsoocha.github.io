@@ -1,13 +1,11 @@
 - id: egouniverse
   title: "EgoUniVerse: Unified Egocentric World Modeling via Video-Like Embodied Representations"
   venue: arXiv preprint 2026
-  featured: false
-  selected: false
   description: "A unified egocentric world model that generates video, a 3D head-camera trajectory, and full-body motion from a first frame and a text prompt. The same model recovers motion from video and generates video from a motion sequence."
   project_page: https://kyungwoncho.github.io/EgoUniVerse/
   arxiv: 2612.37754
-  image: egouniverse.jpeg
-  image_mouseover: egouniverse.mp4
+  image_height: 405
+  video: true
   authors:
     - kyungwon
     - byungjun
@@ -24,14 +22,12 @@
 - id: twin_in_the_loop
   title: "Twin-in-the-Loop: Digital Twins as Persistent Shared State for Multi-Agent Video World Models"
   venue: arXiv preprint 2026
-  featured: false
-  selected: false
   description: "Pairs a two-view video generator with a shared digital twin that stores the object states it generates, so a change one person makes persists and appears to everyone who looks later."
   project_page: https://twin-in-the-loop.github.io/
   github: twin-in-the-loop/twin-in-the-loop
   arxiv: 2612.13701
-  image: twin_in_the_loop.jpeg
-  image_mouseover: twin_in_the_loop.mp4
+  image_height: 405
+  video: true
   authors:
     - byungjun
     - hyunsoo
@@ -46,11 +42,9 @@
 - id: fuha
   title: "Compact Motion Embeddings for Feed-forward Unified Human Animation"
   venue: ICLR 2027
-  featured: false
-  selected: false
   description: "A real-time-capable feed-forward transformer that learns a compact whole-body motion embedding from the driver and uses it to animate a reference image in face, upper-body, and full-body settings, with no external pose estimator at inference."
   arxiv: 2611.07481
-  image: fuha.jpeg
+  image_height: 538
   authors:
     - seonwook
     - hyunsoo
@@ -70,14 +64,12 @@
 - id: rofacto
   title: "Robot-Factored World Models via Robot Rendering"
   venue: CoRL 2026
-  featured: false
-  selected: false
   description: "Factors action realization and robot appearance out of the world model by rendering actions as visible robot geometry, yielding a shared visual interface that transfers across viewpoints and unseen robot embodiments."
   project_page: https://bjkim95.github.io/rofacto/
   github: bjkim95/rofacto
   arxiv: 2607.22535
-  image: rofacto.jpeg
-  image_mouseover: rofacto.mp4
+  image_height: 405
+  video: true
   authors:
     - byungjun
     - taeksoo
@@ -90,14 +82,12 @@
 - id: simuscene
   title: "SimuScene: Simulation-Ready Compositional 3D Scene Reconstruction from a Single Image"
   venue: NeurIPS 2026
-  featured: false
-  selected: false
   description: "A compositional 3D reconstruction pipeline that puts physics in the loop of shape and layout estimation, producing a stable, simulation-ready scene from a single image."
   project_page: https://snuvclab.github.io/SimuScene/
   github: snuvclab/SimuScene
   arxiv: 2606.03994
-  image: simuscene.jpeg
-  image_mouseover: simuscene.mp4
+  image_height: 474
+  video: true
   authors:
     - inhee
     - sangwon
@@ -116,15 +106,14 @@
 - id: vanast
   title: "Vanast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision"
   venue: CVPR 2026
-  highlight: true
-  featured: true
+  award: Highlight
   selected: true
   description: "Given a human image and one or more garment images, our method generates virtual try-on with human image animation conditioned on a pose video while preserving identity."
   project_page: https://hyunsoocha.github.io/vanast
   github: snuvclab/vanast
   arxiv: 2604.04934
-  image: vanast.jpeg
-  image_mouseover: vanast.mp4
+  image_height: 476
+  video: true
   authors:
     - hyunsoo
     - wonjung
@@ -138,14 +127,13 @@
 - id: durian
   title: "Durian: Dual Reference Image-Guided Portrait Animation with Attribute Transfer"
   venue: ICLR 2026
-  featured: true
   selected: true
   description: "Given a portrait and one or more reference images specifying target attributes, Durian generates a portrait animation with attribute transfer in a single-stage pipeline."
   project_page: https://hyunsoocha.github.io/durian
   github: snuvclab/durian
   arxiv: 2509.04434
-  image: durian.jpeg
-  image_mouseover: durian.mp4
+  image_height: 476
+  video: true
   authors:
     - hyunsoo
     - byungjun
@@ -159,14 +147,13 @@
 - id: perse
   title: "PERSE: Personalized 3D Generative Avatars from A Single Portrait"
   venue: CVPR 2025
-  featured: true
   selected: true
   description: "A method for building an animatable personalized generative avatar from a reference portrait."
   project_page: https://hyunsoocha.github.io/perse
   github: snuvclab/perse
   arxiv: 2412.21206
-  image: perse.webp
-  image_mouseover: perse.mp4      # 1060x700
+  image_height: 476
+  video: true
   authors:
     - hyunsoo
     - inhee
@@ -185,8 +172,8 @@
   project_page: https://hyunsoocha.github.io/pegasus
   github: snuvclab/pegasus
   arxiv: 2402.10636
-  image: pegasus.webp         # should be 512x512. for professor, 640x320 is okay.
-  image_mouseover: pegasus.mp4
+  image_height: 476
+  video: true
   authors:
     - hyunsoo
     - byungjun

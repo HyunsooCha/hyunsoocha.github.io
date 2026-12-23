@@ -3,7 +3,7 @@
   url: https://research.nvidia.com/labs/amri/
   location: Santa Clara, CA, USA
   period: Jul 2026 - Mar 2027
-  logo: nvidia-logo-vert.png
+  logo: nvidia
   description: |
     Manager: Shalini De Mello<br>
     Mentors: Seonwook Park, Amrita Mazumdar<br>
@@ -14,5 +14,5 @@
   url: https://semiconductor.samsung.com/dram/
   location: Hwaseong, Korea
   period: Sep 2021 - Dec 2021
-  logo: Samsung_Orig_Wordmark_BLUE_RGB.png
-  # description: Developed and validated BIOS modules for Intel Xeon server CPUs
+  logo: samsung
+  cv_description: Developed and validated BIOS modules for Intel Xeon server CPUs.

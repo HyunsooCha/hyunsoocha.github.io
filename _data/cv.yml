@@ -1,0 +1,54 @@
+# CV facts without a homepage section. Keep them equal to Writing/career/cv.
+# Work experience and publications come from experience.yml and publications.yml.
+role: M.S./Ph.D. Student
+field: Artificial Intelligence
+
+education:
+  - school: Seoul National University
+    degree: M.S./Ph.D. Student, Artificial Intelligence
+    detail: 'Advisor: Prof. <a href="https://jhugestar.github.io/">Hanbyul Joo</a>'
+    location: Seoul, Korea
+    period: 2022–Present
+  - school: Yonsei University
+    degree: B.S., Electrical Engineering
+    location: Seoul, Korea
+    period: "2022"
+
+teaching:
+  organization: Seoul National University
+  roles:
+    - role: Guest Lecturer
+      courses:
+        - name: 3D Computer Vision
+          years: "2025"
+    - role: Teaching Assistant
+      courses:
+        - name: Artificial Intelligence
+          years: 2022, 2023, 2024, 2025
+        - name: Computer Vision
+          years: "2025"
+        - name: 3D Computer Vision
+          years: "2023"
+        - name: Samsung Data Scientist
+          years: 2023, 2024, 2025
+        - name: Samsung AI Expert
+          years: 2024, 2025
+        - name: AI BIO
+          years: 2022, 2023
+
+talks:
+  - title: CVPR Three questions about virtual try-on workshop
+    location: Nashville, TN
+    year: "2025"
+
+service:
+  - role: Reviewer
+    venues: AAAI (2027), ICLR (2027), 3DV (2027, 2026), ECCV (2026), CVPR (2026), NeurIPS (2026, 2025)
+
+scholarships:
+  - name: SNU Graduate Student Instructor (GSI) Scholarship
+    period: "2025"
+  - name: Jeongheon Foundation Scholarship
+    period: 2024–2025
+  - name: SNU AI Fellowship Scholarship
+    period: 2022–2024

@@ -1,0 +1,127 @@
+---
+layout: null
+title: CV
+---
+{% assign cv = site.data.cv %}<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  {% include site-head.html %}
+</head>
+
+<body class="cv-page">
+
+  {% include site-nav.html %}
+
+  <div class="page-container">
+
+    <aside class="profile">
+      <h1 class="profile-name">{{ site.name }}</h1>
+      <div>{{ cv.role }}</div>
+      <div>{{ cv.field }}</div>
+      <div class="cv-contact">
+        <div><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
+        <div><a href="/">hyunsoocha.github.io</a></div>
+      </div>
+      <a href="/cv/Hyunsoo_Cha_Resume_CV.pdf" download>Download (PDF)</a>
+    </aside>
+
+    <main class="content">
+
+      <section class="section">
+        <h2>Education</h2>
+        {% for item in cv.education %}
+        <div class="cv-row">
+          <div>
+            <div class="cv-title">{{ item.school }}</div>
+            <div class="cv-detail">{{ item.degree }}</div>
+            {% if item.detail %}<div class="cv-detail">{{ item.detail }}</div>{% endif %}
+          </div>
+          <div class="cv-aside"><div>{{ item.period }}</div><div>{{ item.location }}</div></div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Work experience</h2>
+        {% for exp in site.data.experience %}
+        <div class="cv-row">
+          <div>
+            <div class="cv-title">{{ exp.title }}</div>
+            <div class="cv-detail"><a href="{{ exp.url }}">{{ exp.organization }}</a></div>
+            {% if exp.description %}<div class="cv-detail">{{ exp.description }}</div>{% endif %}
+            {% if exp.cv_description %}<div class="cv-detail">{{ exp.cv_description }}</div>{% endif %}
+          </div>
+          <div class="cv-aside"><div>{{ exp.period | replace: " - ", "–" }}</div><div>{{ exp.location }}</div></div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Publications</h2>
+        {% for publication in site.data.publications %}
+        <div class="cv-row">
+          <div>
+            <div class="cv-title"><a href="{% if publication.project_page %}{{ publication.project_page }}{% else %}https://arxiv.org/abs/{{ publication.arxiv }}{% endif %}">{{ publication.title }}</a></div>
+            <div class="pub-authors">
+              {% include authors.html %}
+            </div>
+          </div>
+          <div class="cv-aside">
+            <div>{{ publication.venue }}</div>
+            {% if publication.award %}<div class="pub-award">{{ publication.award }}</div>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Teaching experience</h2>
+        <div class="cv-detail">{{ cv.teaching.organization }}</div>
+        {% for group in cv.teaching.roles %}
+        <div class="cv-subhead">{{ group.role }}</div>
+        {% for course in group.courses %}
+        <div class="cv-row cv-row--line">
+          <div>{{ course.name }}</div>
+          <div class="cv-aside">{{ course.years }}</div>
+        </div>
+        {% endfor %}
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Talks and presentations</h2>
+        {% for talk in cv.talks %}
+        <div class="cv-row">
+          <div class="cv-title">{{ talk.title }}</div>
+          <div class="cv-aside"><div>{{ talk.year }}</div><div>{{ talk.location }}</div></div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Academic service</h2>
+        {% for item in cv.service %}
+        <div class="cv-title">{{ item.role }}</div>
+        <div>{{ item.venues }}</div>
+        {% endfor %}
+      </section>
+
+      <section class="section">
+        <h2>Scholarships and fellowships</h2>
+        {% for item in cv.scholarships %}
+        <div class="cv-row cv-row--line">
+          <div>{{ item.name }}</div>
+          <div class="cv-aside">{{ item.period }}</div>
+        </div>
+        {% endfor %}
+      </section>
+
+    </main>
+  </div>
+
+  <footer>&copy; {{ 'now' | date: '%Y' }} {{ site.name }}</footer>
+
+  {% include site-script.html %}
+</body>
+</html>
