@@ -2,7 +2,7 @@
   <div class="nav-inner">
     <a href="/" class="nav-name">{{ site.name }}</a>
     <ul class="nav-links">
-      <li><a href="/"{% if page.title != "CV" %} class="active"{% endif %}>Home</a></li>
+      <li><a href="/"{% if page.url == "/" or page.url == "/index.html" %} class="active"{% endif %}>Home</a></li>
       <li><a href="/cv/"{% if page.title == "CV" %} class="active"{% endif %}>CV</a></li>
     </ul>
     <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">

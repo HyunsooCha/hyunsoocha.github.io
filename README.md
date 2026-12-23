@@ -15,10 +15,15 @@
 - `images/` keeps files that other sites or the project pages load directly:
   `durian.mp4`, `pegasus.mp4`, `pegasus.jpeg`, `perse.mp4`, `vanast.mp4` and `hs_logo.svg`.
   Do not delete or rename them.
-- `durian/`, `vanast/`, `perse/` and `pegasus/` are the project pages. They share `_includes/project/`:
-  `video.html` (first frame as a lazy image, video fetched only on screen), `media.css` and `media.js`
-  (videos and carousels), `copy.html` (BibTeX button), `burger.js`, `classic.css` and `bulma.css`.
-  `bulma.css` holds only the Bulma rules that `perse/` and `pegasus/` use, so a new Bulma class needs its rule there.
+- `durian/`, `vanast/`, `perse/` and `pegasus/` are the project pages. They share the homepage styles and
+  `_layouts/project.html`, which takes the title, venue, award and authors from `_data/publications.yml`.
+  Each `index.html` holds only what is its own: teaser, summary, links, BibTeX and credits in the front
+  matter, and the result sections below it.
+- `_includes/project/` holds the parts of those pages: `video.html` (first frame as a lazy image, video fetched
+  only on screen), `results.html` (a heading with numbered steps above a row of videos), `slider.html`
+  (interpolation slider), `meta.html` (link preview), `project.css` and `project.js`.
+- A new project page needs its entry in `_data/publications.yml`, a folder with `index.html`, and
+  `static/images/preview.jpg` (1200 x 630) for link previews.
 - `scripts/project_video.sh <original> <output without extension>` makes the AV1 file, the H.264
   fallback and the first-frame image that `video.html` expects.
 - `durian/`, `vanast/` and `perse/` keep the old addresses of their `.mp4` and `.m4v` files. The Vanast

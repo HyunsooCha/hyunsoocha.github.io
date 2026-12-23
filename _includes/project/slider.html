@@ -1,0 +1,8 @@
+{% assign last = include.columns | times: include.rows | minus: 1 %}<div class="morph">
+          <figure><img src="static/images/interpolation/{{ include.id }}-a.webp" width="560" height="560" alt="" loading="lazy"><figcaption>{{ include.start }}</figcaption></figure>
+          <div>
+            <div class="frames" style="--cols: {{ include.columns }}; --rows: {{ include.rows }}"><img src="static/images/interpolation/{{ include.id }}.webp" width="{{ include.columns | times: 512 }}" height="{{ include.rows | times: 512 }}" alt="Avatar between {{ include.start }} and {{ include.end }}" loading="lazy"></div>
+            <input type="range" min="0" max="{{ last }}" value="0" aria-label="From {{ include.start }} to {{ include.end }}">
+          </div>
+          <figure><img src="static/images/interpolation/{{ include.id }}-b.webp" width="560" height="560" alt="" loading="lazy"><figcaption>{{ include.end }}</figcaption></figure>
+        </div>

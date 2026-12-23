@@ -1,6 +1,11 @@
 <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
+  {% if page.project %}
+  <title>{{ publication.title }}</title>
+  {% include project/meta.html %}
+  {% else %}
   <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.name }}</title>
+  {% endif %}
   <link rel="icon" type="image/svg+xml" href="/images/hs_logo.svg">
   <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>

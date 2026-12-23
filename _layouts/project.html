@@ -1,0 +1,85 @@
+{% assign publication = site.data.publications | where: "id", page.project | first %}{% assign title_parts = publication.title | split: ": " %}<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  {% include site-head.html %}
+  <style>
+{% include project/project.css %}
+  </style>
+</head>
+
+<body>
+
+  {% include site-nav.html %}
+
+  <main class="project">
+
+    <header class="project-header">
+      <div class="project-intro">
+        <h1 class="profile-name">{{ title_parts[0] }}</h1>
+        <p class="project-subtitle">{{ title_parts[1] }}</p>
+        <div class="pub-venue">
+          {{ publication.venue }}
+          {% if publication.award %}&middot; <span class="pub-award">{{ publication.award }}</span>{% endif %}
+        </div>
+        <div class="pub-authors">
+          {% include authors.html %}
+        </div>
+        <div class="project-affiliation">Seoul National University</div>
+        <div class="pub-links">
+          {% for link in page.links %}
+          <span><a href="{{ link.url }}">{{ link.name }}</a>{% if link.note %} {{ link.note }}{% endif %}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div>
+        {% if page.teaser.video %}
+        {% include project/video.html src=page.teaser.video ext=page.teaser.ext height=page.teaser.height alt=page.teaser.alt eager=true %}
+        {% else %}
+        <img class="project-image" src="{{ page.teaser.image }}" width="{{ page.teaser.width }}" height="{{ page.teaser.height }}" alt="{{ page.teaser.alt }}" fetchpriority="high">
+        {% endif %}
+        <p class="project-summary">{{ page.summary }}</p>
+      </div>
+    </header>
+
+{{ content }}
+
+    <section class="section" id="BibTeX">
+      <div class="pub-header">
+        <h2>BibTeX</h2>
+        <button type="button" class="text-button" id="bibtex-copy">Copy</button>
+      </div>
+      <pre id="bibtex-text">{{ page.bibtex | strip | escape }}</pre>
+    </section>
+
+    <section class="section" id="projects">
+      <h2>More projects</h2>
+      <div class="project-list">
+        {% for other in site.data.publications %}
+        {% if other.project_page contains "//hyunsoocha.github.io/" and other.id != page.project %}
+        <article>
+          <div class="pub-image"><img src="/media/{{ other.id }}.webp" alt="" width="720" height="{{ other.image_height }}" loading="lazy" decoding="async"></div>
+          <div class="pub-venue">
+            {{ other.venue }}
+            {% if other.award %}&middot; <span class="pub-award">{{ other.award }}</span>{% endif %}
+          </div>
+          <h3 class="pub-title"><a href="/{{ other.id }}/">{{ other.title }}</a></h3>
+        </article>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="project-credits">{{ page.credits | markdownify }}</div>
+    &copy; {{ 'now' | date: '%Y' }} {{ site.name }}
+  </footer>
+
+  {% include site-script.html %}
+  <script>
+{% include project/project.js %}
+  </script>
+</body>
+</html>

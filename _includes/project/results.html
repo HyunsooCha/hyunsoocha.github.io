@@ -1,0 +1,13 @@
+{% assign heights = include.heights | split: "," %}<div class="result">
+        <div class="result-head"><h3>{{ include.title }}</h3></div>
+        <div class="track">
+          {% for number in (1..include.count) %}
+          {% assign at = forloop.index0 %}
+          {% assign height = heights[at] | default: heights[0] %}
+          {% assign file = include.id | append: number %}
+          {% assign src = "static/images/" | append: file | append: "/" | append: file %}
+          {% assign alt = include.title | append: ", result " | append: number %}
+          <div class="item">{% include project/video.html src=src ext=include.ext height=height alt=alt %}</div>
+          {% endfor %}
+        </div>
+      </div>
