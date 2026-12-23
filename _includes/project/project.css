@@ -53,6 +53,11 @@
   color: var(--text-muted);
 }
 
+.project-intro .pub-links .icon {
+  margin-right: 8px;
+  vertical-align: -0.125em;
+}
+
 .project-image {
   display: block;
   width: 100%;
@@ -94,6 +99,7 @@
 
 .steps {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
   margin: 0 -8px;
 }
@@ -297,6 +303,14 @@ pre {
   .project-credits {
     padding-left: 20px;
     padding-right: 20px;
+  }
+
+  .project-intro .pub-links {
+    column-gap: 16px;
+  }
+
+  .steps {
+    column-gap: 0;
   }
 
   .morph {

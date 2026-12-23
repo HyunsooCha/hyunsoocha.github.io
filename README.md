@@ -30,7 +30,10 @@
 - `durian/`, `vanast/` and `perse/` keep the old addresses of their `.mp4` and `.m4v` files. The Vanast
   repository links to `vanast/static/images/teaser/teaser.m4v`.
 - Icons are inline SVG from [Font Awesome Free 5.15.1](https://fontawesome.com/license/free)
-  (CC BY 4.0) and [Academicons](https://jpswalsh.github.io/academicons/) (SIL OFL 1.1).
+  (CC BY 4.0), [Academicons](https://jpswalsh.github.io/academicons/) (SIL OFL 1.1) and
+  [Simple Icons](https://simpleicons.org) (CC0, Hugging Face logo).
+- `_includes/project/link-icon.html` picks the icon of a project page link by its `name`: `Paper`, `arXiv`, `OpenReview`,
+  `Video`, `Code` or `Demo`. Add a case there for a new name.
 
 ## Career updates
 

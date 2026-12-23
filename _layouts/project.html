@@ -27,7 +27,7 @@
         <div>Seoul National University</div>
         <div class="pub-links">
           {% for link in page.links %}
-          <span><a href="{{ link.url }}">{{ link.name }}</a>{% if link.note %} {{ link.note }}{% endif %}</span>
+          <span><a href="{{ link.url }}">{% include project/link-icon.html name=link.name %}{{ link.name }}</a>{% if link.note %} {{ link.note }}{% endif %}</span>
           {% endfor %}
         </div>
       </div>
