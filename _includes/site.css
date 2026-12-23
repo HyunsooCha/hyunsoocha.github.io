@@ -73,8 +73,7 @@ button {
 }
 
 a:focus-visible,
-button:focus-visible,
-summary:focus-visible {
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
@@ -120,61 +119,15 @@ nav {
   font-size: 14px;
 }
 
-.nav-links a,
-.nav-links summary {
+.nav-links a {
   color: var(--text-secondary);
 }
 
 .nav-name:hover,
 .nav-links a:hover,
-.nav-links a.active,
-.nav-links summary:hover,
-.nav-links summary.active {
+.nav-links a.active {
   color: var(--accent);
   text-decoration: none;
-}
-
-/* CV menu */
-.cv-menu {
-  position: relative;
-}
-
-.cv-menu summary {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-  cursor: pointer;
-}
-
-.cv-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.cv-menu .icon {
-  height: 8px;
-}
-
-.cv-menu-items {
-  position: absolute;
-  top: 32px;
-  right: 0;
-  padding: 4px;
-  background: var(--bg-primary);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.cv-menu-items a {
-  display: block;
-  padding: 4px 12px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-.cv-menu-items a:hover {
-  background: var(--bg-tint);
 }
 
 .theme-toggle {
