@@ -10,6 +10,8 @@
   feeds the homepage, and `cv.yml` holds the facts that only the CV shows.
 - `scripts/teaser.sh <id> <image> [video]` makes the light teaser files in `media/` for the
   paper with that `id`. Set `image_height`, and `video: true` when there is a video.
+- `scripts/check_cv.py` compares the served web CV with the PDF word by word and fails when
+  they differ. Run it after every CV change.
 - `images/` keeps files that other sites or the project pages load directly:
   `durian.mp4`, `pegasus.mp4`, `pegasus.jpeg`, `perse.mp4`, `vanast.mp4` and `hs_logo.svg`.
   Do not delete or rename them.
