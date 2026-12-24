@@ -1,6 +1,6 @@
 - date: Dec 2026
   description: >-
-    Released the code, weights and Hugging Face demos of [_Durian_](https://hyunsoocha.github.io/durian) ([demo](https://huggingface.co/spaces/HyunsooCha/Durian)) and [_Vanast_](https://hyunsoocha.github.io/vanast) ([demo](https://huggingface.co/spaces/HyunsooCha/Vanast)).
+    Released the code, weights and Hugging Face demos of [_Durian_](https://hyunsoocha.github.io/durian) ([demo](https://huggingface.co/spaces/HyunsooCha/Durian)), [_Vanast_](https://hyunsoocha.github.io/vanast) ([demo](https://huggingface.co/spaces/HyunsooCha/Vanast)) and [_PERSE_](https://hyunsoocha.github.io/perse) ([demo](https://huggingface.co/spaces/HyunsooCha/PERSE)), including the preprocessing code of PERSE.
 
 - date: Dec 2026
   description: >-
