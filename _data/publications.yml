@@ -153,6 +153,7 @@
   description: "A method for building an animatable personalized generative avatar from a reference portrait."
   project_page: https://hyunsoocha.github.io/perse/
   github: snuvclab/perse
+  space: HyunsooCha/PERSE
   arxiv: 2412.21206
   image_height: 476
   video: true
