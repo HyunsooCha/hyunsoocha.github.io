@@ -160,6 +160,28 @@ software_nav: true
         {% endfor %}
       </section>
 
+      <section class="section" id="software">
+        <h2>Software &amp; Models</h2>
+        {% for group in site.data.software %}
+        <h3>{{ group.topic | escape }}</h3>
+        {% for item in group.projects %}
+        {% assign paper = site.data.publications | where: "id", item.id | first %}
+        <article id="{{ item.id }}">
+          <h4 class="pub-title">{{ item.name | escape }}</h4>
+          <p>{{ item.description | escape }}</p>
+          {% if item.note %}<p class="pub-desc">{{ item.note | escape }}</p>{% endif %}
+          <div class="pub-links">
+            {% if paper.github %}<a href="https://github.com/{{ paper.github }}">Code</a>{% endif %}
+            {% if item.model %}<a href="https://huggingface.co/{{ item.model }}">Model card</a>{% endif %}
+            {% if paper.space %}<a href="https://huggingface.co/spaces/{{ paper.space }}">Demo</a>{% endif %}
+            {% for link in item.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
+            {% if paper.project_page %}<a href="{{ paper.project_page }}">Project</a>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+        {% endfor %}
+      </section>
+
     </div><!-- .content -->
   </div><!-- .page-container -->
 

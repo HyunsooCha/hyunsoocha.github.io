@@ -6,10 +6,10 @@
 ## Structure
 
 - `index.html` is the homepage and `cv/index.html` is the web CV. They share `_includes/`.
-- `software/index.html` lists public code and models by topic. Add a project to
+- The [Software & Models](https://hyunsoocha.github.io/#software) section on Home lists public code and models by topic. Add a project to
   `_data/software.yml`. Match the publication ID to reuse its code, demo and project links.
   Standalone releases can specify a Hugging Face model ID and a map of link labels to URLs.
-  Set `software_nav: true` on pages that include the Software link.
+  The Software link scrolls to `#software` on the homepage.
 - `_data/publications.yml`, `authors.yml` and `experience.yml` feed both pages. `news.yml`
   feeds the homepage, and `cv.yml` holds the facts that only the CV shows.
 - `scripts/teaser.sh <id> <image> [video]` makes the light teaser files in `media/` for the
