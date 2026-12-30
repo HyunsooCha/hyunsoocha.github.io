@@ -2,8 +2,17 @@
   projects:
     - id: magi-2
       name: MAGI-2 EXL3
-      description: Mixed 3- and 4-bit quantization of MAGI-2 for two DGX Sparks. The routed experts average 3.25 bits per weight.
-      note: Early release. Two-node inference is unverified. The model and its outputs are for non-commercial use only.
+      description: >-
+        With SSD streaming, MAGI-2 reads the expert weights it needs at each denoising step.
+        I compressed those weights to help two DGX Sparks keep them in memory and avoid repeated SSD reads.
+        I used 4 bits in the 9 layers that benefited most from extra precision and 3 bits in the other 27,
+        averaging 3.25 bits per routed weight.
+      evidence: >-
+        On the experts sampled to choose those layers, mixed precision reduced relative squared weight error
+        from 1.77% with uniform 3-bit quantization to 1.44%, both measured against the original BF16 weights.
+      note: >-
+        Early release. Speed and output quality are still unverified against BF16 SSD streaming.
+        The model and its outputs are for non-commercial use only.
       model: HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark
       links:
         Code: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation

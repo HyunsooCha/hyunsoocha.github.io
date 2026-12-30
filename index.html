@@ -169,6 +169,7 @@ software_nav: true
         <article id="{{ item.id }}">
           <h4 class="pub-title">{{ item.name | escape }}</h4>
           <p>{{ item.description | escape }}</p>
+          {% if item.evidence %}<p class="pub-desc">{{ item.evidence | escape }}</p>{% endif %}
           {% if item.note %}<p class="pub-desc">{{ item.note | escape }}</p>{% endif %}
           <div class="pub-links">
             {% if paper.github %}<a href="https://github.com/{{ paper.github }}">Code</a>{% endif %}
