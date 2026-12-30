@@ -1,0 +1,45 @@
+- topic: Model quantization
+  projects:
+    - id: magi-2
+      name: MAGI-2 EXL3
+      description: Mixed 3- and 4-bit quantization of MAGI-2 for two DGX Sparks. The routed experts average 3.25 bits per weight.
+      note: Early release. Two-node inference is unverified. The model and its outputs are for non-commercial use only.
+      model: HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark
+      links:
+        Code: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation
+        Measurements: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/results
+        Model license: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/blob/main/LICENSE
+        Third-party licenses: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation/licenses
+
+- topic: Human animation and avatars
+  projects:
+    - id: vanast
+      name: Vanast
+      description: Dress a person in garments from reference images and animate them with a pose video.
+      model: HyunsooCha/Vanast
+    - id: durian
+      name: Durian
+      description: Animate a portrait and transfer hairstyles or eyeglasses from reference images.
+      model: HyunsooCha/Durian
+    - id: perse
+      name: PERSE
+      description: Build an editable 3D avatar from a single portrait.
+      model: HyunsooCha/perse
+    - id: pegasus
+      name: PEGASUS
+      description: Combine facial attributes from single-camera videos to create a 3D avatar.
+
+- topic: World models and simulation
+  projects:
+    - id: rofacto
+      name: RoFacto
+      description: Predict how a scene changes as a robot moves, using a rendering of the robot to specify its actions.
+      links:
+        Wan weights: https://huggingface.co/byungjun-kim/RoFacto-Wan2.1-14B
+        Cosmos weights: https://huggingface.co/byungjun-kim/RoFacto-Cosmos3-Super
+    - id: simuscene
+      name: SimuScene
+      description: Reconstruct a 3D scene from one image and use physics simulation to refine the shapes and placement of objects.
+      links:
+        LoRA weights: https://huggingface.co/Sulwon/SimuScene-DRO-LoRA
+        Dataset: https://huggingface.co/datasets/Sulwon/SimuScene-GenWild50

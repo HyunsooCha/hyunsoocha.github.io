@@ -603,6 +603,20 @@ footer {
   }
 }
 
+{% if page.software_nav %}
+@media (max-width: 460px) {
+  /* The name already links to the homepage. */
+  .nav-inner, .nav-links { gap: 12px; }
+  .nav-links > li:first-child { display: none; }
+}
+
+@media (max-width: 360px) {
+  .nav-inner { padding-inline: 12px; }
+  .nav-name { font-size: 16px; }
+  .nav-inner, .nav-links { gap: 8px; }
+}
+
+{% endif -%}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
