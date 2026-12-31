@@ -12,7 +12,9 @@
 - Every `_data/software.yml` entry must include a diagram, image or video. Provide a 720 px wide
   `media/<id>.webp`, its `image_height` and meaningful `alt` text. For video, also provide
   `media/<id>.mp4`, set `video: true` and use the WebP as the poster. Check with
-  `ruby scripts/check_software.rb`. Rebuild the MAGI-2 diagram animation on macOS with
+  `ruby scripts/check_software.rb`. Both sections use `_includes/teaser.html` to show the
+  poster at rest and loop the muted preview while the pointer is over it. Keep native controls
+  out of the preview. Rebuild the MAGI-2 diagram animation on macOS with
   `python3 scripts/magi_teaser.py` (Pillow and FFmpeg).
 - `_data/publications.yml`, `authors.yml` and `experience.yml` feed both pages. `news.yml`
   feeds the homepage, and `cv.yml` holds the facts that only the CV shows.

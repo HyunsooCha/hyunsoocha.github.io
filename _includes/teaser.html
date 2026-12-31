@@ -1,0 +1,7 @@
+<div class="pub-image">
+  {% if include.entry.video %}
+  <video src="/media/{{ include.entry.id }}.mp4" preload="none" playsinline loop muted></video>
+  {% endif %}
+  <img src="/media/{{ include.entry.id }}.webp" alt="{{ include.entry.alt | default: include.entry.title | escape }}"
+       width="720" height="{{ include.entry.image_height }}" loading="lazy" decoding="async">
+</div>

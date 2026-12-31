@@ -136,10 +136,7 @@ home: true
 
         {% for publication in site.data.publications %}
         <article class="pub{% unless publication.selected %} pub-extra{% endunless %}" data-tags="{{ publication.tags | join: '|' }}">
-          <div class="pub-image">
-            {% if publication.video %}<video src="/media/{{ publication.id }}.mp4" preload="none" playsinline loop muted></video>{% endif %}
-            <img src="/media/{{ publication.id }}.webp" alt="{{ publication.title }}" width="720" height="{{ publication.image_height }}" loading="lazy" decoding="async">
-          </div>
+          {% include teaser.html entry=publication %}
           <div>
             <div class="pub-venue">
               {{ publication.venue }}
@@ -177,16 +174,7 @@ home: true
         <h2>Software &amp; Models</h2>
         {% for item in site.data.software %}
         <article class="release" id="{{ item.id }}">
-          {% if item.video %}
-          <video class="release-media" controls playsinline muted preload="none"
-                 poster="/media/{{ item.id }}.webp" src="/media/{{ item.id }}.mp4"
-                 width="720" height="{{ item.image_height }}" aria-label="{{ item.alt | escape }}">
-            <a href="/media/{{ item.id }}.mp4">{{ item.alt | escape }}</a>
-          </video>
-          {% else %}
-          <img class="release-media" src="/media/{{ item.id }}.webp" width="720" height="{{ item.image_height }}"
-               loading="lazy" decoding="async" alt="{{ item.alt | escape }}">
-          {% endif %}
+          {% include teaser.html entry=item %}
           <div>
             <h3 class="pub-title">{{ item.name | escape }}</h3>
             <p>{{ item.description | escape }}</p>
@@ -249,10 +237,10 @@ home: true
       });
     });
 
-    // Teasers: fetch the video when the pointer reaches the paper, play it over the image
+    // Teasers: fetch the video when the pointer reaches the row, play it over the image
     document.querySelectorAll('.pub-image video').forEach(video => {
       const image = video.parentElement;
-      video.closest('.pub').addEventListener('pointerenter', () => { video.preload = 'auto'; }, { once: true });
+      video.closest('article').addEventListener('pointerenter', () => { video.preload = 'auto'; }, { once: true });
       video.addEventListener('playing', () => video.classList.add('playing'));
       image.addEventListener('mouseenter', () => {
         video.currentTime = 0;
