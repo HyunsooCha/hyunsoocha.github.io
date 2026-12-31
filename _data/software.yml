@@ -2,6 +2,7 @@
   name: MAGI-2 EXL3
   image_height: 450
   video: true
+  themed: true
   alt: "How mixed precision aims to replace repeated SSD reads with weights held in memory."
   description: >-
     With SSD streaming, MAGI-2 reads the expert weights it needs at each denoising step.

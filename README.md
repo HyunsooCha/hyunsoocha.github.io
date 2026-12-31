@@ -14,8 +14,10 @@
   `media/<id>.mp4`, set `video: true` and use the WebP as the poster. Check with
   `ruby scripts/check_software.rb`. Both sections use `_includes/teaser.html` to show the
   poster at rest and loop the muted preview while the pointer is over it. Keep native controls
-  out of the preview. Rebuild the MAGI-2 diagram animation on macOS with
-  `python3 scripts/magi_teaser.py` (Pillow and FFmpeg).
+  out of the preview. Set `themed: true` to pair a light poster and video with
+  `<id>-dark.webp` and `<id>-dark.mp4`. The poster, preview and direct link follow the page theme.
+  Rebuild MAGI-2 with `python3 scripts/magi_teaser.py` (Pillow, FontTools, Brotli and FFmpeg).
+  The renderer reads the site fonts and CSS palette directly.
 - `_data/publications.yml`, `authors.yml` and `experience.yml` feed both pages. `news.yml`
   feeds the homepage, and `cv.yml` holds the facts that only the CV shows.
 - `scripts/teaser.sh <id> <image> [video]` makes the light teaser files in `media/` for the

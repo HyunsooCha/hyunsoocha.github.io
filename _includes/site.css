@@ -625,6 +625,8 @@ footer {
   line-height: 20px;
 }
 
+.release .pub-image { background: var(--bg-tint); }
+
 .release .pub-title { color: var(--text-primary); }
 
 .content .pub-links {

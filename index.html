@@ -181,7 +181,7 @@ home: true
             {% if item.evidence %}<p class="pub-desc">{{ item.evidence | escape }}</p>{% endif %}
             {% if item.note %}<p class="pub-desc">{{ item.note | escape }}</p>{% endif %}
             <div class="pub-links">
-              {% if item.video %}<a href="/media/{{ item.id }}.mp4">Video</a>{% endif %}
+              {% if item.video %}<a class="video-link" href="/media/{{ item.id }}.mp4">Video</a>{% endif %}
               {% if item.model %}<a href="https://huggingface.co/{{ item.model }}">Model card</a>{% endif %}
               {% for link in item.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
             </div>
@@ -240,16 +240,41 @@ home: true
     // Teasers: fetch the video when the pointer reaches the row, play it over the image
     document.querySelectorAll('.pub-image video').forEach(video => {
       const image = video.parentElement;
-      video.closest('article').addEventListener('pointerenter', () => { video.preload = 'auto'; }, { once: true });
-      video.addEventListener('playing', () => video.classList.add('playing'));
-      image.addEventListener('mouseenter', () => {
+      const row = image.closest('article');
+      row.addEventListener('pointerenter', () => { video.preload = 'auto'; }, { once: true });
+      image.addEventListener('playing', event => {
+        if (event.target === video && !video.paused) video.classList.add('playing');
+      }, true);
+      function playPreview() {
         video.currentTime = 0;
         video.play().catch(() => {});
-      });
+      }
+      image.addEventListener('mouseenter', playPreview);
       image.addEventListener('mouseleave', () => {
         video.pause();
         video.classList.remove('playing');
       });
+
+      const base = image.dataset.themeBase;
+      if (!base) return;
+      function syncTheme() {
+        const src = base + (root.dataset.theme === 'dark' ? '-dark' : '');
+        if (video.getAttribute('src') === src + '.mp4') return;
+        // Discard the previous decoded frame and poster before showing the new theme.
+        video.pause();
+        const next = video.cloneNode(false);
+        next.classList.remove('playing');
+        next.muted = true;
+        next.src = src + '.mp4';
+        const poster = image.querySelector('img').cloneNode(false);
+        poster.src = src + '.webp';
+        image.replaceChildren(next, poster);
+        video = next;
+        row.querySelector('.video-link').href = src + '.mp4';
+        if (image.matches(':hover')) playPreview();
+      }
+      syncTheme();
+      new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     });
   </script>
 </body>

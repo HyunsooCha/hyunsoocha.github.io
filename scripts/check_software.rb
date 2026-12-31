@@ -12,6 +12,10 @@ entries.each do |entry|
   abort "Missing image height: #{id}" unless entry.fetch("image_height", 0).positive?
   files = ["media/#{id}.webp"]
   files << "media/#{id}.mp4" if entry["video"]
+  if entry["themed"]
+    abort "Themed entry needs a video: #{id}" unless entry["video"]
+    files += ["media/#{id}-dark.webp", "media/#{id}-dark.mp4"]
+  end
   files.each { |file| abort "Missing visual: #{file}" unless File.size?(file) }
 end
 puts "Checked #{entries.size} software entries"

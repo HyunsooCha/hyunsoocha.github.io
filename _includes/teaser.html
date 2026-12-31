@@ -1,4 +1,4 @@
-<div class="pub-image">
+<div class="pub-image"{% if include.entry.themed %} data-theme-base="/media/{{ include.entry.id }}"{% endif %}>
   {% if include.entry.video %}
   <video src="/media/{{ include.entry.id }}.mp4" preload="none" playsinline loop muted></video>
   {% endif %}
