@@ -1,6 +1,6 @@
 ---
 layout: null
-software_nav: true
+home: true
 ---
 <!DOCTYPE html>
 <html lang="en-US">
@@ -40,6 +40,16 @@ software_nav: true
         <a class="social-icon" href="https://linkedin.com/in/{{ site.linkedin_username }}" title="LinkedIn" aria-label="LinkedIn">
           <svg class="icon" viewBox="0 0 448 512" aria-hidden="true"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>
         </a>
+      </div>
+
+      <div class="section-links" role="navigation" aria-label="On this page">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#software">Software &amp; Models</a></li>
+        </ul>
       </div>
 
       <div class="interests-title">Research interests</div>
@@ -154,6 +164,9 @@ software_nav: true
               {% if publication.space %}
               <a href="https://huggingface.co/spaces/{{ publication.space }}">Demo</a>
               {% endif %}
+              {% for link in publication.resources %}
+              <a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>
+              {% endfor %}
             </div>
           </div>
         </article>
@@ -162,24 +175,30 @@ software_nav: true
 
       <section class="section" id="software">
         <h2>Software &amp; Models</h2>
-        {% for group in site.data.software %}
-        <h3>{{ group.topic | escape }}</h3>
-        {% for item in group.projects %}
-        {% assign paper = site.data.publications | where: "id", item.id | first %}
-        <article id="{{ item.id }}">
-          <h4 class="pub-title">{{ item.name | escape }}</h4>
-          <p>{{ item.description | escape }}</p>
-          {% if item.evidence %}<p class="pub-desc">{{ item.evidence | escape }}</p>{% endif %}
-          {% if item.note %}<p class="pub-desc">{{ item.note | escape }}</p>{% endif %}
-          <div class="pub-links">
-            {% if paper.github %}<a href="https://github.com/{{ paper.github }}">Code</a>{% endif %}
-            {% if item.model %}<a href="https://huggingface.co/{{ item.model }}">Model card</a>{% endif %}
-            {% if paper.space %}<a href="https://huggingface.co/spaces/{{ paper.space }}">Demo</a>{% endif %}
-            {% for link in item.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
-            {% if paper.project_page %}<a href="{{ paper.project_page }}">Project</a>{% endif %}
+        {% for item in site.data.software %}
+        <article class="release" id="{{ item.id }}">
+          {% if item.video %}
+          <video class="release-media" controls playsinline muted preload="none"
+                 poster="/media/{{ item.id }}.webp" src="/media/{{ item.id }}.mp4"
+                 width="720" height="{{ item.image_height }}" aria-label="{{ item.alt | escape }}">
+            <a href="/media/{{ item.id }}.mp4">{{ item.alt | escape }}</a>
+          </video>
+          {% else %}
+          <img class="release-media" src="/media/{{ item.id }}.webp" width="720" height="{{ item.image_height }}"
+               loading="lazy" decoding="async" alt="{{ item.alt | escape }}">
+          {% endif %}
+          <div>
+            <h3 class="pub-title">{{ item.name | escape }}</h3>
+            <p>{{ item.description | escape }}</p>
+            {% if item.evidence %}<p class="pub-desc">{{ item.evidence | escape }}</p>{% endif %}
+            {% if item.note %}<p class="pub-desc">{{ item.note | escape }}</p>{% endif %}
+            <div class="pub-links">
+              {% if item.video %}<a href="/media/{{ item.id }}.mp4">Video</a>{% endif %}
+              {% if item.model %}<a href="https://huggingface.co/{{ item.model }}">Model card</a>{% endif %}
+              {% for link in item.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
+            </div>
           </div>
         </article>
-        {% endfor %}
         {% endfor %}
       </section>
 

@@ -6,10 +6,14 @@
 ## Structure
 
 - `index.html` is the homepage and `cv/index.html` is the web CV. They share `_includes/`.
-- The [Software & Models](https://hyunsoocha.github.io/#software) section on Home lists public code and models by topic. Add a project to
-  `_data/software.yml`. Match the publication ID to reuse its code, demo and project links.
-  Standalone releases can specify a Hugging Face model ID and a map of link labels to URLs.
-  The Software link scrolls to `#software` on the homepage.
+- [Software & Models](https://hyunsoocha.github.io/#software) on Home is for standalone releases.
+  List a paper project once in Publications and put its extra weights or data links under `resources`.
+  The profile links to each section immediately above Research interests.
+- Every `_data/software.yml` entry must include a diagram, image or video. Provide a 720 px wide
+  `media/<id>.webp`, its `image_height` and meaningful `alt` text. For video, also provide
+  `media/<id>.mp4`, set `video: true` and use the WebP as the poster. Check with
+  `ruby scripts/check_software.rb`. Rebuild the MAGI-2 diagram animation on macOS with
+  `python3 scripts/magi_teaser.py` (Pillow and FFmpeg).
 - `_data/publications.yml`, `authors.yml` and `experience.yml` feed both pages. `news.yml`
   feeds the homepage, and `cv.yml` holds the facts that only the CV shows.
 - `scripts/teaser.sh <id> <image> [video]` makes the light teaser files in `media/` for the

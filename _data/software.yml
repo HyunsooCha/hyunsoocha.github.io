@@ -1,54 +1,22 @@
-- topic: Model quantization
-  projects:
-    - id: magi-2
-      name: MAGI-2 EXL3
-      description: >-
-        With SSD streaming, MAGI-2 reads the expert weights it needs at each denoising step.
-        I compressed those weights to help two DGX Sparks keep them in memory and avoid repeated SSD reads.
-        I used 4 bits in the 9 layers that benefited most from extra precision and 3 bits in the other 27,
-        averaging 3.25 bits per routed weight.
-      evidence: >-
-        On the experts sampled to choose those layers, mixed precision reduced relative squared weight error
-        from 1.77% with uniform 3-bit quantization to 1.44%, both measured against the original BF16 weights.
-      note: >-
-        Early release. Speed and output quality are still unverified against BF16 SSD streaming.
-        The model and its outputs are for non-commercial use only.
-      model: HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark
-      links:
-        Code: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation
-        Measurements: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/results
-        Model license: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/blob/main/LICENSE
-        Third-party licenses: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation/licenses
-
-- topic: Human animation and avatars
-  projects:
-    - id: vanast
-      name: Vanast
-      description: Dress a person in garments from reference images and animate them with a pose video.
-      model: HyunsooCha/Vanast
-    - id: durian
-      name: Durian
-      description: Animate a portrait and transfer hairstyles or eyeglasses from reference images.
-      model: HyunsooCha/Durian
-    - id: perse
-      name: PERSE
-      description: Build an editable 3D avatar from a single portrait.
-      model: HyunsooCha/perse
-    - id: pegasus
-      name: PEGASUS
-      description: Combine facial attributes from single-camera videos to create a 3D avatar.
-
-- topic: World models and simulation
-  projects:
-    - id: rofacto
-      name: RoFacto
-      description: Predict how a scene changes as a robot moves, using a rendering of the robot to specify its actions.
-      links:
-        Wan weights: https://huggingface.co/byungjun-kim/RoFacto-Wan2.1-14B
-        Cosmos weights: https://huggingface.co/byungjun-kim/RoFacto-Cosmos3-Super
-    - id: simuscene
-      name: SimuScene
-      description: Reconstruct a 3D scene from one image and use physics simulation to refine the shapes and placement of objects.
-      links:
-        LoRA weights: https://huggingface.co/Sulwon/SimuScene-DRO-LoRA
-        Dataset: https://huggingface.co/datasets/Sulwon/SimuScene-GenWild50
+- id: magi-2
+  name: MAGI-2 EXL3
+  image_height: 450
+  video: true
+  alt: "How mixed precision aims to replace repeated SSD reads with weights held in memory."
+  description: >-
+    With SSD streaming, MAGI-2 reads the expert weights it needs at each denoising step.
+    I compressed those weights to help two DGX Sparks keep them in memory and avoid repeated SSD reads.
+    I used 4 bits in the 9 layers that benefited most from extra precision and 3 bits in the other 27,
+    averaging 3.25 bits per routed weight.
+  evidence: >-
+    On the experts sampled to choose those layers, mixed precision reduced relative squared weight error
+    from 1.77% with uniform 3-bit quantization to 1.44%, both measured against the original BF16 weights.
+  note: >-
+    Early release. Speed and output quality are still unverified against BF16 SSD streaming.
+    The model and its outputs are for non-commercial use only.
+  model: HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark
+  links:
+    Code: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation
+    Measurements: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/results
+    Model license: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/blob/main/LICENSE
+    Third-party licenses: https://huggingface.co/HyunsooCha/MAGI-2-EXL3-3.25bpw-2x-DGX-Spark/tree/main/implementation/licenses

@@ -67,6 +67,9 @@
   description: "Factors action realization and robot appearance out of the world model by rendering actions as visible robot geometry, yielding a shared visual interface that transfers across viewpoints and unseen robot embodiments."
   project_page: https://bjkim95.github.io/rofacto/
   github: bjkim95/rofacto
+  resources:
+    Wan weights: https://huggingface.co/byungjun-kim/RoFacto-Wan2.1-14B
+    Cosmos weights: https://huggingface.co/byungjun-kim/RoFacto-Cosmos3-Super
   arxiv: 2607.22535
   image_height: 405
   video: true
@@ -85,6 +88,9 @@
   description: "A compositional 3D reconstruction pipeline that puts physics in the loop of shape and layout estimation, producing a stable, simulation-ready scene from a single image."
   project_page: https://snuvclab.github.io/SimuScene/
   github: snuvclab/SimuScene
+  resources:
+    LoRA weights: https://huggingface.co/Sulwon/SimuScene-DRO-LoRA
+    Dataset: https://huggingface.co/datasets/Sulwon/SimuScene-GenWild50
   arxiv: 2606.03994
   image_height: 474
   video: true
@@ -112,6 +118,8 @@
   project_page: https://hyunsoocha.github.io/vanast/
   github: snuvclab/Vanast
   space: HyunsooCha/Vanast
+  resources:
+    Model card: https://huggingface.co/HyunsooCha/Vanast
   arxiv: 2604.04934
   image_height: 476
   video: true
@@ -133,6 +141,8 @@
   project_page: https://hyunsoocha.github.io/durian/
   github: snuvclab/Durian
   space: HyunsooCha/Durian
+  resources:
+    Model card: https://huggingface.co/HyunsooCha/Durian
   arxiv: 2509.04434
   image_height: 476
   video: true
@@ -154,6 +164,8 @@
   project_page: https://hyunsoocha.github.io/perse/
   github: snuvclab/PERSE
   space: HyunsooCha/PERSE
+  resources:
+    Model card: https://huggingface.co/HyunsooCha/perse
   arxiv: 2412.21206
   image_height: 476
   video: true

@@ -603,40 +603,47 @@ footer {
   }
 }
 
-{% if page.software_nav %}
-#software h3 {
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  font: 600 18px/24px 'Playfair Display', serif;
-  color: var(--text-primary);
+{% if page.home %}
+.section-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 24px;
+  list-style: none;
+  font-size: 14px;
 }
 
-#software article {
-  margin: 16px 0 24px;
+.release {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
   scroll-margin-top: 88px;
   font-size: 14px;
   line-height: 20px;
 }
 
-#software .pub-title {
-  color: var(--text-primary);
+.release-media {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
 }
+
+.release .pub-title { color: var(--text-primary); }
 
 .content .pub-links {
   flex-wrap: wrap;
   row-gap: 4px;
 }
 
-@media (max-width: 460px) {
-  /* The name already links to the homepage. */
-  .nav-inner, .nav-links { gap: 12px; }
-  .nav-links > li:first-child { display: none; }
+@media (max-width: 900px) {
+  .section-links ul { justify-content: center; }
 }
 
-@media (max-width: 360px) {
-  .nav-inner { padding-inline: 12px; }
-  .nav-name { font-size: 16px; }
-  .nav-inner, .nav-links { gap: 8px; }
+@media (max-width: 640px) {
+  .release { grid-template-columns: 1fr; gap: 16px; }
 }
 
 {% endif -%}
